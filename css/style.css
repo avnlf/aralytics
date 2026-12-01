@@ -473,3 +473,46 @@ header nav {
     align-items: center;
     gap: 24px;
 }
+
+/* FIX — ACADEMIC SELECTION SCREEN WIDTH */
+
+.grade-selection,
+.semester-selection,
+.period-selection {
+    width: 100%;
+    max-width: 100%;
+}
+
+.grade-grid,
+.semester-grid,
+.period-grid {
+    display: grid;
+    width: 100%;
+    max-width: 850px;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.grade-card,
+.semester-card,
+.period-card {
+    width: 100%;
+    min-height: 145px;
+    padding: 30px;
+}
+
+/* Larger screens */
+@media (min-width: 1000px) {
+    .grade-grid {
+        grid-template-columns: repeat(3, minmax(220px, 1fr));
+    }
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+    .grade-grid,
+    .semester-grid,
+    .period-grid {
+        grid-template-columns: 1fr;
+    }
+}
