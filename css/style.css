@@ -417,3 +417,28 @@ header,
 .progress-card canvas {
     filter: brightness(1.65) contrast(1.18);
 }
+
+
+/* ACADEMIC GOAL TRACKER — BURGUNDY BUTTONS */
+
+.goal-card button,
+.goal-form button,
+.goal-card input[type="submit"],
+.goal-form input[type="submit"] {
+    background: var(--gold-gradient) !important;
+    color: #FFFAF6 !important;
+    border: 1px solid rgba(255, 226, 197, 0.52) !important;
+    border-radius: 28px;
+    font-family: var(--font-interface);
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.goal-card button:hover,
+.goal-form button:hover,
+.goal-card input[type="submit"]:hover,
+.goal-form input[type="submit"]:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 22px rgba(214, 164, 119, 0.24);
+}
