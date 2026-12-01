@@ -611,3 +611,72 @@ header nav {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================
+   WIDE, FULL-PAGE SUBJECT SELECTION LAYOUT
+========================================= */
+
+main.dashboard {
+    width: 94%;
+    max-width: 1440px;
+    margin: 55px auto 80px;
+    box-sizing: border-box;
+}
+
+/* Main screen */
+#gradeScreen {
+    width: 100%;
+}
+
+/* Introduction */
+#gradeScreen .welcome {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 65px;
+    text-align: left;
+}
+
+/* Grade selection heading */
+#gradeScreen .section-heading {
+    text-align: left;
+    margin-bottom: 28px;
+}
+
+/* Full-width grade card grid */
+#gradeScreen .grade-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    max-width: none;
+    justify-content: stretch;
+    gap: 24px;
+    margin: 0;
+}
+
+/* Consistent card sizing */
+#gradeScreen .grade-card {
+    width: 100%;
+    min-height: 175px;
+    box-sizing: border-box;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+    main.dashboard {
+        width: 92%;
+    }
+
+    #gradeScreen .grade-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    #gradeScreen .grade-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #gradeScreen .welcome {
+        margin-bottom: 40px;
+    }
+}
