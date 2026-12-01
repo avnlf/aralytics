@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,11 +7,13 @@
     <title>Aralytics | Your Academic Companion</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
-    <header>
-        <h2>Aralytics</h2>
-        <nav>
+<body class="landing-page">
+
+    <header class="site-header">
+        <a href="index.html" class="brand">Aralytics</a>
+
+        <nav class="main-nav">
             <a href="#about">About</a>
             <a href="login.html">Log In</a>
             <a href="login.html" class="signup">Get Started</a>
@@ -19,17 +22,60 @@
 
     <main>
         <section class="hero">
+
             <p class="tagline">YOUR ACADEMIC COMPANION</p>
-            <h1>Understand your progress.<br>Take control of your goals.</h1>
+
+            <h1>
+                Understand your progress.<br>
+                Take control of your goals.
+            </h1>
+
             <p class="description">
                 Track your grades, monitor your academic performance,
                 and discover what you need to reach your goals.
             </p>
-            <a href="login.html" class="button">Get Started</a>
+
+            <div class="hero-actions">
+                <a href="login.html" class="button">
+                    Get Started
+                </a>
+
+                <a href="#about" class="icon-button"
+                   aria-label="Learn more about Aralytics">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <path d="M4 19H20"
+                              stroke="currentColor"
+                              stroke-width="1.6"
+                              stroke-linecap="round"/>
+
+                        <path d="M7 16V11"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"/>
+
+                        <path d="M12 16V6"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"/>
+
+                        <path d="M17 16V9"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"/>
+                    </svg>
+
+                </a>
+            </div>
+
         </section>
 
         <section id="about" class="about">
             <h2>Your academics, made clearer.</h2>
+
             <p>
                 Aralytics helps students organize their grades,
                 calculate their averages, and keep track of
@@ -38,7 +84,7 @@
         </section>
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <p>© 2026 Aralytics. Your progress, your pace.</p>
     </footer>
 
