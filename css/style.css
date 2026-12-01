@@ -1551,3 +1551,127 @@ footer,
         padding: 28px;
     }
 }
+
+
+/* =========================================
+   ARALYTICS — CHAMPAGNE GOLD ACCENTS
+========================================= */
+
+/* DASHBOARD STATISTICS */
+
+.stat-card {
+    border-top: 2px solid #D6A477;
+    border-color: rgba(214, 164, 119, 0.45);
+}
+
+.stat-card h2,
+.stat-card strong {
+    color: #D6A477;
+}
+
+.stat-card span {
+    color: #D6A477;
+}
+
+.stat-card p {
+    color: #E5CFC7;
+}
+
+/* DASHBOARD SECTION HEADINGS */
+
+.dashboard-card h2 {
+    display: inline-block;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(214, 164, 119, 0.75);
+    color: #F8EEE7;
+}
+
+/* DASHBOARD PANELS */
+
+.dashboard-card {
+    border: 1px solid rgba(214, 164, 119, 0.5);
+    box-shadow: 0 8px 25px rgba(30, 5, 10, 0.2);
+}
+
+/* SUBJECT CARDS */
+
+.subject-card {
+    border-top: 2px solid rgba(214, 164, 119, 0.75);
+}
+
+.subject-card:hover {
+    border-color: #D6A477;
+    box-shadow: 0 8px 24px rgba(214, 164, 119, 0.12);
+}
+
+.subject-grade strong {
+    color: #D6A477;
+}
+
+/* GOALS */
+
+.goal-card {
+    border-top: 2px solid #D6A477;
+}
+
+.goal-card h2,
+.goal-card h3 {
+    color: #D6A477;
+}
+
+/* GRADEBOOK */
+
+.grading-components,
+.assessment-section {
+    border-top: 2px solid rgba(214, 164, 119, 0.8);
+}
+
+.assessment-component-header {
+    border-bottom: 1px solid #D6A477;
+}
+
+/* ACADEMIC SELECTION CARDS */
+
+.grade-card,
+.semester-card,
+.period-card {
+    border: 1px solid rgba(214, 164, 119, 0.55);
+}
+
+.grade-card:hover,
+.semester-card:hover,
+.period-card:hover {
+    border: 1px solid #D6A477;
+    box-shadow: 0 6px 20px rgba(214, 164, 119, 0.16);
+}
+
+/* IMPORTANT BUTTON ACCENTS */
+
+.add-button,
+.calculate-button,
+.login-button {
+    background: linear-gradient(
+        110deg,
+        #681B27,
+        #9B4A46,
+        #D6A477
+    );
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 224, 195, 0.5);
+}
+
+/* HOVER HIGHLIGHTS */
+
+button:hover,
+.button:hover {
+    box-shadow: 0 5px 18px rgba(214, 164, 119, 0.22);
+}
+
+/* GOLD FOCUS OUTLINES */
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #D6A477;
+}
+
