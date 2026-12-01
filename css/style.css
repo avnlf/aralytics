@@ -403,3 +403,17 @@ header,
     border-bottom: 1px solid rgba(235, 203, 169, 0.58);
     box-shadow: 0 8px 24px rgba(25, 4, 9, 0.22);
 }
+
+.progress-card {
+    margin-bottom: 34px;
+}
+
+.attention {
+    margin-top: 34px;
+}
+
+.chart-container canvas,
+.dashboard-card canvas,
+.progress-card canvas {
+    filter: brightness(1.65) contrast(1.18);
+}
