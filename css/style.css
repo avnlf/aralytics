@@ -1055,3 +1055,499 @@ header h2 a {
     cursor: pointer;
     font-size: 18px;
 }
+
+
+
+/* =========================================
+   ARALYTICS — BURGUNDY & CHAMPAGNE THEME
+   GLOBAL WEBSITE REDESIGN
+========================================= */
+
+:root {
+    --burgundy: #50171C;
+    --wine: #7A272B;
+    --champagne: #D6A477;
+    --ivory: #F8EEE7;
+    --rose: #D9B1A8;
+
+    --panel: rgba(80, 23, 28, 0.84);
+    --panel-light: rgba(122, 39, 43, 0.75);
+    --panel-border: rgba(214, 164, 119, 0.4);
+
+    --text-main: #FFF9F5;
+    --text-muted: #E5CFC7;
+
+    --gradient: linear-gradient(
+        110deg,
+        #681B27 0%,
+        #9B4A46 48%,
+        #D6A477 100%
+    );
+}
+
+/* =========================================
+   GLOBAL BACKGROUND
+========================================= */
+
+body {
+    background-color: var(--burgundy);
+    background-image:
+        linear-gradient(
+            rgba(55, 12, 18, 0.15),
+            rgba(55, 12, 18, 0.15)
+        ),
+        url("../assets/images/aralytics-background.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: var(--text-main);
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--ivory);
+}
+
+p {
+    color: var(--text-muted);
+}
+
+a {
+    transition: color 0.2s ease;
+}
+
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
+
+header,
+.site-header {
+    background: transparent;
+    color: var(--text-main);
+}
+
+header h2,
+header h2 a,
+.brand {
+    color: var(--ivory);
+    text-decoration: none;
+}
+
+nav a,
+.main-nav a {
+    color: var(--ivory);
+    text-decoration: none;
+}
+
+nav a:hover,
+.main-nav a:hover {
+    color: var(--champagne);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.signup,
+.button,
+.login-button,
+.add-button,
+.calculate-button {
+    background: var(--gradient);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 224, 195, 0.4);
+    border-radius: 30px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.signup:hover,
+.button:hover,
+.login-button:hover,
+.add-button:hover,
+.calculate-button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(214, 164, 119, 0.25);
+}
+
+/* =========================================
+   LANDING PAGE
+========================================= */
+
+.hero {
+    padding: 120px 20px;
+    color: var(--text-main);
+}
+
+.hero h1 {
+    color: #FFFFFF;
+    font-size: clamp(34px, 5vw, 52px);
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
+
+.tagline {
+    color: var(--champagne);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.description {
+    color: var(--ivory);
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.hero .button {
+    padding: 13px 35px;
+    min-width: 140px;
+    text-align: center;
+}
+
+.icon-button {
+    width: 45px;
+    height: 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--champagne);
+    border-radius: 50%;
+    color: var(--ivory);
+    transition: 0.25s ease;
+}
+
+.icon-button svg {
+    width: 23px;
+    height: 23px;
+}
+
+.icon-button:hover {
+    background: var(--champagne);
+    color: var(--burgundy);
+}
+
+/* =========================================
+   ABOUT AND FOOTER
+========================================= */
+
+.about {
+    background: rgba(80, 23, 28, 0.65);
+    border-top: 1px solid var(--panel-border);
+    color: var(--text-main);
+}
+
+.about h2 {
+    color: var(--ivory);
+}
+
+.about p {
+    color: var(--text-muted);
+}
+
+footer,
+.site-footer {
+    background: transparent;
+    color: var(--text-muted);
+}
+
+/* =========================================
+   CONTENT PANELS
+========================================= */
+
+.login-card,
+.stat-card,
+.dashboard-card,
+.subject-card,
+.calculator-card,
+.goal-card,
+.add-subject-form,
+.academic-selection,
+.grading-components,
+.assessment-section,
+.empty-subjects,
+.grade-card,
+.semester-card,
+.period-card {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+    box-shadow: 0 8px 25px rgba(30, 5, 10, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* =========================================
+   CARD TEXT
+========================================= */
+
+.login-card h1,
+.stat-card h2,
+.dashboard-card h2,
+.subject-card h3,
+.calculator-card h2,
+.goal-card h2,
+.add-subject-form h2,
+.academic-selection h2,
+.grading-components h2,
+.assessment-section h2,
+.grade-card h3,
+.semester-card h3,
+.period-card h3 {
+    color: var(--ivory);
+}
+
+.login-description,
+.stat-card p,
+.dashboard-card p,
+.subject-card p,
+.calculator-description,
+.goal-card > p,
+.add-subject-form > p,
+.grade-card p,
+.semester-card p,
+.period-card p {
+    color: var(--text-muted);
+}
+
+/* =========================================
+   FORMS AND INPUTS
+========================================= */
+
+.login-card input,
+.input-group input,
+.add-subject-form input,
+.goal-form input,
+.academic-selection select,
+.component-item input,
+.assessment-table input {
+    background: var(--ivory);
+    color: var(--burgundy);
+    border: 1px solid rgba(214, 164, 119, 0.55);
+}
+
+.login-card label,
+.input-group label {
+    color: var(--ivory);
+}
+
+.login-card input:focus,
+.input-group input:focus,
+.add-subject-form input:focus,
+.goal-form input:focus {
+    outline: 2px solid var(--champagne);
+    outline-offset: 2px;
+}
+
+.login-button {
+    padding: 14px;
+}
+
+.register-text {
+    color: var(--text-muted);
+}
+
+.register-text a {
+    color: var(--champagne);
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.stat-card span,
+.subject-grade strong {
+    color: var(--champagne);
+}
+
+.chart-placeholder {
+    background: rgba(248, 238, 231, 0.08);
+    color: var(--champagne);
+}
+
+.subject-item {
+    border-bottom-color: var(--panel-border);
+}
+
+.welcome p {
+    color: var(--text-muted);
+}
+
+/* =========================================
+   SUBJECTS AND ACADEMIC SELECTION
+========================================= */
+
+.subject-grade {
+    border-top-color: var(--panel-border);
+}
+
+.subject-grade span {
+    color: var(--text-muted);
+}
+
+.grade-card,
+.semester-card,
+.period-card {
+    text-align: left;
+    border-color: var(--panel-border);
+}
+
+.grade-number,
+.semester-number,
+.period-icon {
+    color: var(--champagne);
+}
+
+.grade-card:hover,
+.semester-card:hover,
+.period-card:hover {
+    background: var(--panel-light);
+    border-color: var(--champagne);
+    transform: translateY(-3px);
+}
+
+.academic-selection select {
+    background-color: var(--ivory);
+}
+
+/* =========================================
+   PERIOD BUTTONS
+========================================= */
+
+.quarter-button {
+    background: rgba(80, 23, 28, 0.8);
+    border: 1px solid var(--champagne);
+    color: var(--ivory);
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+.quarter-button:hover {
+    background: var(--wine);
+}
+
+/* =========================================
+   GRADEBOOK
+========================================= */
+
+.component-item {
+    border-bottom-color: var(--panel-border);
+}
+
+.component-item input {
+    background: var(--ivory);
+    color: var(--burgundy);
+}
+
+.component-total {
+    background: rgba(214, 164, 119, 0.12);
+    border: 1px solid var(--panel-border);
+}
+
+.component-total p {
+    color: var(--text-muted);
+}
+
+.component-total h3 {
+    color: var(--champagne);
+}
+
+/* =========================================
+   ASSESSMENT TABLE
+========================================= */
+
+.assessment-component {
+    border-color: var(--panel-border);
+}
+
+.assessment-component-header {
+    background: rgba(122, 39, 43, 0.8);
+}
+
+.assessment-component-header h3 {
+    color: var(--ivory);
+}
+
+.assessment-component-header p {
+    color: var(--text-muted);
+}
+
+.assessment-table th,
+.assessment-table td {
+    border-bottom-color: var(--panel-border);
+    color: var(--ivory);
+}
+
+.assessment-table th {
+    color: var(--champagne);
+}
+
+.assessment-average {
+    background: rgba(214, 164, 119, 0.12);
+    color: var(--ivory);
+}
+
+/* =========================================
+   RESULTS AND PROGRESS
+========================================= */
+
+.result-box {
+    background: rgba(214, 164, 119, 0.13);
+    border: 1px solid var(--panel-border);
+    color: var(--ivory);
+}
+
+.result-box strong {
+    color: var(--champagne);
+}
+
+/* =========================================
+   SECONDARY BUTTONS
+========================================= */
+
+.back-button {
+    color: var(--champagne);
+}
+
+.back-button:hover {
+    color: var(--ivory);
+}
+
+.remove-button,
+.delete-component,
+.assessment-delete {
+    color: #F0A5A5;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .hero {
+        padding: 85px 20px;
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+    }
+
+    .login-card {
+        padding: 28px;
+    }
+}
