@@ -175,6 +175,105 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* =========================================
+   CENTERED SUBJECT SELECTION SCREENS
+========================================= */
+
+/* Center the main content area */
+main.dashboard {
+    width: min(1100px, calc(100% - 48px));
+    max-width: 1100px;
+    margin: 55px auto 70px;
+    box-sizing: border-box;
+}
+
+/* Keep selection screens within the main area */
+#gradeScreen,
+#semesterScreen,
+#periodScreen {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Center the introductory headings */
+#gradeScreen .welcome,
+#semesterScreen .welcome,
+#periodScreen .welcome {
+    max-width: 850px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+/* Center the section headings */
+#gradeScreen .section-heading,
+#semesterScreen .section-heading,
+#periodScreen .section-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Center the grade cards */
+#gradeScreen .grade-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(220px, 270px));
+    justify-content: center;
+    gap: 22px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Center the semester cards */
+#semesterScreen .semester-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 270px));
+    justify-content: center;
+    gap: 22px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Center the grading-period cards */
+#periodScreen .period-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 270px));
+    justify-content: center;
+    gap: 22px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Keep the back buttons aligned with the centered content */
+#semesterScreen .back-button,
+#periodScreen .back-button {
+    display: block;
+    margin: 0 auto 35px;
+}
+
+/* Make the layout responsive */
+@media (max-width: 700px) {
+    main.dashboard {
+        width: calc(100% - 32px);
+        margin-top: 35px;
+    }
+
+    #gradeScreen .grade-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #semesterScreen .semester-grid,
+    #periodScreen .period-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 450px) {
+    #gradeScreen .grade-grid,
+    #semesterScreen .semester-grid,
+    #periodScreen .period-grid {
+        grid-template-columns: 1fr;
+    }
+}
     </style>
 </head>
 
