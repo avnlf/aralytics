@@ -442,3 +442,34 @@ header,
     transform: translateY(-2px);
     box-shadow: 0 7px 22px rgba(214, 164, 119, 0.24);
 }
+
+
+/* LANDING PAGE NAVIGATION FIX */
+
+header nav a.signup {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 112px;
+    min-height: 40px;
+    padding: 10px 20px;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    border-radius: 30px;
+    border: 1px solid rgba(232, 195, 157, 0.7);
+    background: linear-gradient(
+        110deg,
+        #91464A,
+        #D6A477
+    );
+}
+
+header nav a.signup::after {
+    display: none;
+}
+
+header nav {
+    align-items: center;
+    gap: 24px;
+}
