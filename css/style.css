@@ -508,162 +508,112 @@ header nav {
     }
 }
 
-/* CENTER THE ACADEMIC SELECTION CONTENT */
 
+/* =========================================
+   FINAL ACADEMIC SELECTION LAYOUT
+   Full-width, left-aligned design
+========================================= */
+
+/* Main page container */
+main.dashboard {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 50px clamp(25px, 7vw, 110px) 80px;
+    box-sizing: border-box;
+}
+
+/* Make each screen occupy the available width */
+#gradeScreen,
+#semesterScreen,
+#periodScreen,
+#subjectScreen,
+#importSubjectsScreen,
+#gwaScreen,
+#semesterGWAScreen {
+    width: 100%;
+    max-width: none;
+}
+
+/* Page introduction */
+.dashboard .welcome {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 55px;
+    text-align: left;
+}
+
+.dashboard .welcome h1 {
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+/* Selection sections */
 .grade-selection,
 .semester-selection,
 .period-selection {
     width: 100%;
-    max-width: 1050px;
-    margin-left: auto;
-    margin-right: auto;
+    max-width: none;
+    margin: 0;
 }
 
-/* Center the section headings */
-.section-heading {
-    text-align: center;
+/* Section headings */
+.dashboard .section-heading {
+    width: 100%;
+    text-align: left;
     margin-bottom: 28px;
 }
 
-/* Center the selection cards */
-.grade-grid,
-.semester-grid,
-.period-grid {
+/* Grade cards — use the full available width */
+#gradeScreen .grade-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
-    max-width: 850px;
-    margin-left: auto;
-    margin-right: auto;
-    justify-content: center;
+    max-width: none;
+    gap: 24px;
+    margin: 0;
 }
 
-/* Center the page's academic selection content */
-.dashboard {
+/* Semester cards */
+#semesterScreen .semester-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
-
-   /* =========================================
-   FINAL FIX — CENTER ACADEMIC SELECTION PAGE
-========================================= */
-
-.dashboard {
-    width: 100%;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 45px 6%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    max-width: none;
+    gap: 24px;
+    margin: 0;
 }
 
-/* Keep the page headings and content aligned */
-.dashboard > * {
+/* Grading-period cards */
+#periodScreen .period-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
-    max-width: 1100px;
-}
-
-/* Center the selection grids */
-.grade-grid,
-.semester-grid,
-.period-grid {
-    width: 100%;
-    max-width: 900px;
-    margin: 25px auto 0 !important;
-    justify-content: center;
+    max-width: none;
+    gap: 24px;
+    margin: 0;
 }
 
 /* Consistent card dimensions */
 .grade-card,
 .semester-card,
 .period-card {
-    min-height: 155px;
     width: 100%;
-}
-
-/* Mobile layout */
-@media (max-width: 700px) {
-    .dashboard {
-        padding: 30px 5%;
-    }
-
-    .grade-grid,
-    .semester-grid,
-    .period-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 480px) {
-    .grade-grid,
-    .semester-grid,
-    .period-grid {
-        grid-template-columns: 1fr;
-    }
-}
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* Smaller screens */
-@media (max-width: 600px) {
-    .grade-grid,
-    .semester-grid,
-    .period-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* =========================================
-   WIDE, FULL-PAGE SUBJECT SELECTION LAYOUT
-========================================= */
-
-main.dashboard {
-    width: 94%;
-    max-width: 1440px;
-    margin: 55px auto 80px;
+    min-height: 165px;
+    padding: 30px;
     box-sizing: border-box;
 }
 
-/* Main screen */
-#gradeScreen {
-    width: 100%;
-}
-
-/* Introduction */
-#gradeScreen .welcome {
-    width: 100%;
-    max-width: none;
-    margin: 0 0 65px;
-    text-align: left;
-}
-
-/* Grade selection heading */
-#gradeScreen .section-heading {
-    text-align: left;
+/* Back buttons */
+.dashboard .back-button {
     margin-bottom: 28px;
 }
 
-/* Full-width grade card grid */
-#gradeScreen .grade-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: 100%;
-    max-width: none;
-    justify-content: stretch;
-    gap: 24px;
-    margin: 0;
-}
-
-/* Consistent card sizing */
-#gradeScreen .grade-card {
-    width: 100%;
-    min-height: 175px;
-    box-sizing: border-box;
-}
-
-/* Responsive layout */
+/* Tablets */
 @media (max-width: 850px) {
     main.dashboard {
-        width: 92%;
+        padding: 40px 5%;
     }
 
     #gradeScreen .grade-grid {
@@ -671,12 +621,20 @@ main.dashboard {
     }
 }
 
+/* Phones */
 @media (max-width: 520px) {
-    #gradeScreen .grade-grid {
+    main.dashboard {
+        padding: 30px 20px 60px;
+    }
+
+    #gradeScreen .grade-grid,
+    #semesterScreen .semester-grid,
+    #periodScreen .period-grid {
         grid-template-columns: 1fr;
     }
 
-    #gradeScreen .welcome {
+    .dashboard .welcome {
         margin-bottom: 40px;
     }
 }
+
