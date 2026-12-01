@@ -1844,3 +1844,347 @@ input:focus, select:focus, textarea:focus {
     nav { gap: 14px; flex-wrap: wrap; }
 }
 
+/* =====================================================
+   ARALYTICS — EDITORIAL POLISH
+   Typography, refined details, and subtle interactions
+   Appended overrides only; existing layouts preserved.
+===================================================== */
+
+/* Elegant display type paired with a clean interface font */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-interface: 'DM Sans', Arial, sans-serif;
+    --champagne-glow: rgba(232, 195, 157, 0.22);
+    --rose-glow: rgba(217, 177, 168, 0.16);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: var(--font-interface);
+    letter-spacing: 0.005em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+}
+
+nav,
+button,
+input,
+select,
+textarea,
+.stat-card p,
+.dashboard-card p,
+.subject-card p,
+.login-description,
+.description,
+.tagline,
+.section-heading p,
+.assessment-table,
+.component-item {
+    font-family: var(--font-interface);
+}
+
+/* Page titles: more editorial, without changing their layout */
+.hero h1,
+.welcome h1,
+.login-card h1,
+.dashboard > h1,
+.section-heading h2,
+.subject-controls h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5.4vw, 62px);
+    line-height: 1.08;
+}
+
+.welcome h1 {
+    font-size: clamp(36px, 4vw, 46px);
+    line-height: 1.08;
+}
+
+/* Brand wordmark */
+header h2,
+header h2 a,
+.brand {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+}
+
+/* Navigation: quiet champagne underline on hover */
+nav a,
+.main-nav a {
+    position: relative;
+    padding-bottom: 5px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+nav a:not(.signup)::after,
+.main-nav a:not(.signup)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--champagne-light);
+    transition: width 0.25s ease;
+}
+
+nav a:not(.signup):hover::after,
+.main-nav a:not(.signup):hover::after {
+    width: 100%;
+}
+
+/* Small uppercase eyebrow labels */
+.tagline,
+.section-heading .eyebrow,
+.welcome .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+}
+
+/* Give panels a soft highlight rather than a heavy outline */
+.login-card,
+.stat-card,
+.dashboard-card,
+.subject-card,
+.calculator-card,
+.goal-card,
+.add-subject-form,
+.academic-selection,
+.grading-components,
+.assessment-section,
+.empty-subjects,
+.grade-card,
+.semester-card,
+.period-card,
+.progress-card {
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 10px 30px rgba(32, 5, 11, 0.18),
+        inset 0 1px 0 rgba(255, 245, 232, 0.10);
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* A restrained champagne glint at the top edge */
+.stat-card::before,
+.dashboard-card::before,
+.subject-card::before,
+.goal-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18px;
+    right: 18px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(245, 218, 187, 0.78),
+        transparent
+    );
+    pointer-events: none;
+}
+
+.stat-card:hover,
+.dashboard-card:hover,
+.subject-card:hover,
+.goal-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(232, 195, 157, 0.72);
+    box-shadow:
+        0 14px 34px rgba(32, 5, 11, 0.23),
+        0 0 22px var(--champagne-glow),
+        inset 0 1px 0 rgba(255, 245, 232, 0.12);
+}
+
+/* Statistics: make the key number the visual focus */
+.stat-card h2,
+.stat-card strong {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-card p {
+    font-size: 13px;
+    letter-spacing: 0.015em;
+}
+
+.stat-card span {
+    font-size: 11px;
+    letter-spacing: 0.025em;
+}
+
+/* Section headings with a fine ornamental divider */
+.dashboard-card h2 {
+    font-family: var(--font-display);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    border-bottom: 1px solid rgba(232, 195, 157, 0.82);
+    padding-bottom: 9px;
+}
+
+.section-heading h2,
+.subject-controls h2,
+.academic-selection h2,
+.quarter-selection h2 {
+    font-family: var(--font-display);
+    font-size: 29px;
+}
+
+/* Gold-toned details on subject and selection cards */
+.subject-card h3,
+.grade-card h3,
+.semester-card h3,
+.period-card h3 {
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.grade-number,
+.semester-number,
+.period-icon {
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+.subject-grade strong {
+    font-family: var(--font-display);
+    font-size: 29px;
+}
+
+/* Buttons: refined, consistent movement */
+.signup,
+.button,
+.login-button,
+.add-button,
+.calculate-button,
+.quarter-button {
+    font-family: var(--font-interface);
+    font-weight: 600;
+    letter-spacing: 0.015em;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--champagne-light);
+    outline-offset: 3px;
+}
+
+/* Form controls: consistent finish */
+input,
+select,
+textarea {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    box-shadow: 0 0 0 3px rgba(232, 195, 157, 0.16);
+}
+
+/* Tables and gradebook details */
+.assessment-component-header h3,
+.grading-components h2,
+.assessment-section h2 {
+    font-family: var(--font-display);
+    font-size: 24px;
+}
+
+.assessment-table th {
+    font-family: var(--font-interface);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.component-total h3,
+.result-box strong {
+    font-family: var(--font-display);
+}
+
+/* Softer separators */
+.subject-item,
+.component-item,
+.assessment-table th,
+.assessment-table td {
+    border-color: rgba(232, 195, 157, 0.24);
+}
+
+/* Keep empty states calm and intentional */
+.empty-subjects {
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* Landing-page supporting section */
+.about h2 {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 4vw, 40px);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: clamp(38px, 10vw, 48px);
+    }
+
+    .welcome h1 {
+        font-size: 36px;
+    }
+
+    header h2,
+    header h2 a,
+    .brand {
+        font-size: 27px;
+    }
+}
