@@ -132,7 +132,6 @@ header h2 a {
     display: flex;
     flex-direction: column;
 }
-}
 
 .login-card label {
     margin-bottom: 8px;
@@ -1673,5 +1672,175 @@ input:focus,
 select:focus,
 textarea:focus {
     border-color: #D6A477;
+}
+
+/* =====================================================
+   ARALYTICS — UNIFIED WARM BURGUNDY THEME
+   Consolidated global overrides
+   Background asset: assets/images/aralytics-background.png
+===================================================== */
+
+:root {
+    --burgundy: #50171C;
+    --wine: #7A272B;
+    --wine-light: #91464A;
+    --champagne: #D6A477;
+    --champagne-light: #E8C39D;
+    --ivory: #F8EEE7;
+    --rose: #D9B1A8;
+    --text-main: #FFF9F5;
+    --text-muted: #EAD6CE;
+    --panel: rgba(91, 34, 39, 0.82);
+    --panel-light: rgba(126, 57, 59, 0.78);
+    --panel-border: rgba(232, 195, 157, 0.48);
+    --gold-gradient: linear-gradient(110deg, #70232D 0%, #A35450 52%, #D6A477 100%);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    min-height: 100vh;
+    background-color: var(--burgundy);
+    background-image:
+        radial-gradient(ellipse 65% 48% at 7% 4%, rgba(238, 174, 151, .42), transparent 72%),
+        radial-gradient(ellipse 58% 48% at 96% 10%, rgba(239, 190, 151, .38), transparent 73%),
+        radial-gradient(ellipse 75% 55% at 50% 100%, rgba(177, 91, 79, .34), transparent 74%),
+        linear-gradient(135deg, rgba(80, 23, 28, .12), rgba(48, 10, 17, .22)),
+        url("../assets/images/aralytics-background.png");
+    background-position: center, center, center, center, center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--text-main);
+}
+
+body, button, input, select, textarea { font-family: Arial, sans-serif; }
+h1, h2, h3, h4, h5, h6 { color: var(--ivory); }
+p, .login-description, .description, .calculator-description { color: var(--text-muted); }
+a { transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
+
+/* Header and navigation */
+header, .site-header { background: rgba(67, 17, 24, .20); color: var(--ivory); }
+header h2, header h2 a, .brand { color: var(--ivory); text-decoration: none; }
+nav a, .main-nav a { color: var(--ivory); text-decoration: none; }
+nav a:hover, .main-nav a:hover, .register-text a, .back-button { color: var(--champagne-light); }
+
+/* Buttons */
+.signup, .button, .login-button, .add-button, .calculate-button,
+button.signup, button.button {
+    background: var(--gold-gradient);
+    color: #fffaf6;
+    border: 1px solid rgba(255, 226, 197, .52);
+    border-radius: 28px;
+    box-shadow: 0 5px 16px rgba(35, 7, 12, .16);
+    transition: transform .22s ease, filter .22s ease, box-shadow .22s ease;
+}
+.signup:hover, .button:hover, .login-button:hover, .add-button:hover,
+.calculate-button:hover, button:hover {
+    filter: brightness(1.09);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 22px rgba(214, 164, 119, .24);
+}
+
+/* Landing page */
+.hero { color: var(--text-main); }
+.hero h1 { color: #fffaf7; }
+.tagline { color: var(--champagne-light); }
+.description { color: var(--ivory); }
+.about { background: linear-gradient(135deg, rgba(112, 42, 46, .78), rgba(74, 20, 27, .82)); border-top: 1px solid var(--panel-border); }
+.about h2 { color: var(--ivory); }
+.about p, footer, .site-footer { color: var(--text-muted); }
+.icon-button { color: var(--ivory); border-color: var(--champagne); }
+.icon-button:hover { background: var(--champagne); color: var(--burgundy); }
+
+/* Shared translucent cards and panels */
+.login-card, .stat-card, .dashboard-card, .subject-card, .calculator-card,
+.goal-card, .add-subject-form, .academic-selection, .grading-components,
+.assessment-section, .empty-subjects, .grade-card, .semester-card, .period-card,
+.progress-card, .result-box {
+    background: linear-gradient(145deg, rgba(133, 66, 64, .76), rgba(76, 22, 29, .88));
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+    box-shadow: 0 9px 28px rgba(32, 5, 11, .19), inset 0 1px 0 rgba(255, 239, 221, .08);
+    backdrop-filter: blur(13px);
+    -webkit-backdrop-filter: blur(13px);
+}
+
+/* Gold hierarchy and accents */
+.stat-card { border-top: 2px solid var(--champagne); }
+.stat-card h2, .stat-card strong, .stat-card span,
+.subject-grade strong, .grade-number, .semester-number, .period-icon,
+.component-total h3, .result-box strong { color: var(--champagne-light); }
+.dashboard-card { border-top: 2px solid rgba(232, 195, 157, .76); }
+.dashboard-card h2 { display: inline-block; padding-bottom: 8px; border-bottom: 2px solid var(--champagne); color: var(--ivory); }
+.subject-card, .goal-card { border-top: 2px solid rgba(232, 195, 157, .78); }
+.subject-card:hover, .goal-card:hover, .grade-card:hover, .semester-card:hover, .period-card:hover {
+    border-color: var(--champagne-light);
+    box-shadow: 0 9px 26px rgba(214, 164, 119, .19);
+    transform: translateY(-2px);
+}
+
+/* Dashboard content */
+.welcome h1, .welcome h2 { color: var(--ivory); }
+.welcome p, .stat-card p, .dashboard-card p, .subject-card p { color: var(--text-muted); }
+.subject-item { border-bottom-color: rgba(232, 195, 157, .25); }
+.chart-placeholder { background: rgba(248, 238, 231, .10); color: var(--champagne-light); }
+
+/* Subject selection and subject list */
+.section-heading { color: var(--ivory); }
+.grade-card, .semester-card, .period-card { border-color: var(--panel-border); }
+.grade-card:hover, .semester-card:hover, .period-card:hover { background: linear-gradient(145deg, rgba(151, 83, 74, .82), rgba(91, 34, 39, .9)); }
+.subject-grade { border-top-color: rgba(232, 195, 157, .35); }
+.subject-grade span { color: var(--text-muted); }
+.quarter-button { background: rgba(91, 34, 39, .82); color: var(--ivory); border: 1px solid rgba(214, 164, 119, .65); }
+.quarter-button:hover { background: var(--wine-light); }
+
+/* Forms and fields */
+.login-card label, .input-group label, .goal-form label { color: var(--ivory); }
+.login-card input, .input-group input, .add-subject-form input, .goal-form input,
+.academic-selection select, .component-item input, .assessment-table input,
+input, select, textarea {
+    accent-color: var(--champagne);
+}
+.login-card input, .input-group input, .add-subject-form input, .goal-form input,
+.academic-selection select, .component-item input, .assessment-table input {
+    background: rgba(255, 247, 240, .96);
+    color: #50171C;
+    border: 1px solid rgba(214, 164, 119, .68);
+    border-radius: 8px;
+}
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--champagne-light);
+    outline-offset: 1px;
+    border-color: var(--champagne);
+}
+.register-text { color: var(--text-muted); }
+
+/* Gradebook and assessments */
+.grading-components, .assessment-section { border-top: 2px solid var(--champagne); }
+.component-item { border-bottom-color: rgba(232, 195, 157, .28); }
+.component-weight { color: var(--champagne-light); }
+.component-total, .assessment-average { background: rgba(214, 164, 119, .14); border: 1px solid rgba(214, 164, 119, .4); color: var(--ivory); }
+.assessment-component { border-color: rgba(232, 195, 157, .42); }
+.assessment-component-header { background: linear-gradient(110deg, rgba(122, 39, 43, .92), rgba(151, 76, 69, .86)); border-bottom: 1px solid var(--champagne); }
+.assessment-component-header h3 { color: var(--ivory); }
+.assessment-component-header p { color: var(--text-muted); }
+.assessment-table th { color: var(--champagne-light); }
+.assessment-table th, .assessment-table td { border-bottom-color: rgba(232, 195, 157, .25); color: var(--ivory); }
+.result-box { background: rgba(214, 164, 119, .14); }
+
+/* Status colors remain distinct and meaningful */
+.warning, .attention { color: #F4C47D; }
+.remove-button, .delete-component, .assessment-delete { color: #F2A6A6; }
+
+/* Responsive background and layout safeguards */
+@media (max-width: 768px) {
+    body { background-attachment: scroll; }
+}
+@media (max-width: 600px) {
+    .hero { padding: 85px 20px; }
+    .hero-actions { flex-wrap: wrap; }
+    .login-card { padding: 28px; }
+    nav { gap: 14px; flex-wrap: wrap; }
 }
 
