@@ -5,21 +5,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | Aralytics</title>
-    <link rel="stylesheet" href="css/style.css">
+   <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard-layout.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <header>
-        <h2><a href="index.html">Aralytics</a></h2>
-        <nav>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="subjects.html">Subjects</a>
-            <a href="goals.html">Goals</a>
+   <div class="dashboard-shell">
+
+    <aside class="dashboard-sidebar">
+
+        <a href="index.html" class="sidebar-brand">
+            Aralytics
+        </a>
+
+        <p class="sidebar-label">YOUR WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="active">
+                <span class="sidebar-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="subjects.html">
+                <span class="sidebar-icon">▤</span>
+                Subjects
+            </a>
+
+            <a href="goals.html">
+                <span class="sidebar-icon">✧</span>
+                Goals
+            </a>
         </nav>
-    </header>
+
+        <div class="sidebar-bottom">
+            <span class="sidebar-decoration">✦</span>
+            <p>Small steps.<br>Great achievements.</p>
+        </div>
+
+    </aside>
 
     <main class="dashboard">
 
@@ -225,6 +251,7 @@
         </section>
 
     </main>
+   </div>
 
     <!-- SUPABASE AND DATABASE -->
 
