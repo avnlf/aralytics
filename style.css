@@ -1065,3 +1065,29 @@ header h2 a {
 #registerForm[hidden] {
     display: none !important;
 }
+
+/* FORCE ALL INNER-PAGE BUTTONS TO BURGUNDY */
+body.inner-page main button,
+body.inner-page main input[type="button"],
+body.inner-page main input[type="submit"],
+body.inner-page main .button {
+    background-color: #51151B !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border: 1px solid #51151B !important;
+}
+
+/* BUTTON HOVER */
+body.inner-page main button:hover,
+body.inner-page main input[type="button"]:hover,
+body.inner-page main input[type="submit"]:hover,
+body.inner-page main .button:hover {
+    background-color: #3D0D13 !important;
+    color: #FFFFFF !important;
+}
+
+/* KEEP REMOVE BUTTONS DISTINCT */
+body.inner-page main .remove-button {
+    background-color: #A94E55 !important;
+    color: #FFFFFF !important;
+}
