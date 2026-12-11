@@ -720,3 +720,23 @@ body {
         rgba(255, 249, 245, 0.92) 7px 14px
     );
 }
+
+
+/* Remove the white curved border */
+.dashboard-intro-band::before {
+    display: none !important;
+}
+
+.dashboard-intro-band {
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+/* Soft butter-yellow and ivory stripes */
+.dashboard-calendar-band {
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(213, 184, 112, 0.48) 0 7px,
+        rgba(255, 249, 245, 0.88) 7px 14px
+    ) !important;
+}
