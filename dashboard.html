@@ -49,6 +49,7 @@
 
     <main class="dashboard">
 
+        <div class="dashboard-intro-band">
         <section class="welcome">
             <p class="tagline">YOUR ACADEMIC OVERVIEW</p>
             <h1 id="dashboardWelcome">Welcome back, Student!</h1>
@@ -82,8 +83,9 @@
             </div>
 
         </section>
+        </div>
 
-        
+        <div class="dashboard-calendar-band">
 <!-- ACADEMIC CALENDAR -->
 <section class="calendar-section">
     <div class="calendar-heading">
@@ -143,6 +145,7 @@
         </aside>
     </div>
 </section>
+        </div>
 
 <!-- ADD / EDIT EVENT FORM -->
 <div class="event-modal" id="eventModal" hidden>
@@ -204,7 +207,8 @@
         </form>
     </div>
 </div>
-
+        
+<div class="dashboard-performance-band">
         <section class="dashboard-content">
 
             <div class="dashboard-card">
@@ -228,7 +232,9 @@
             </div>
 
         </section>
-
+</div>
+        
+<div class="dashboard-lower-band">
         <section class="dashboard-card progress-card">
             <h2>Academic Progress</h2>
             <p>Track how your grades change across grading periods.</p>
@@ -237,6 +243,7 @@
                 <canvas id="progressChart"></canvas>
             </div>
         </section>
+        
 
         <section class="dashboard-card attention">
             <h2>Subjects to Keep an Eye On</h2>
@@ -249,6 +256,8 @@
                 <p>Checking subject performance...</p>
             </div>
         </section>
+</div>
+        
 
     </main>
    </div>
