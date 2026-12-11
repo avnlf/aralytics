@@ -1279,46 +1279,56 @@ body > header nav a:hover {
     .dashboard .welcome {
         margin-bottom: 40px;
     }
-}
 
-
+   
 /* ==========================================
-   ARALYTICS — SIGNATURE STRIPED BACKGROUND
+   ARALYTICS — VISIBLE STRIPED PAGE BACKGROUND
 ========================================== */
 
+html,
 body {
-    background-color: #8F1428;
+    min-height: 100%;
+}
+
+body {
+    background-color: #8F1428 !important;
     background-image: repeating-linear-gradient(
         90deg,
         #8F1428 0px,
-        #8F1428 7px,
-        #FFF9F5 7px,
-        #FFF9F5 14px
-    );
+        #8F1428 8px,
+        #FFF9F5 8px,
+        #FFF9F5 16px
+    ) !important;
+    background-size: auto !important;
+    background-repeat: repeat !important;
     background-attachment: fixed;
 }
 
-/* Main dashboard content */
-.dashboard {
-    width: calc(100% - 28px);
+/* Central ivory content panel */
+main.dashboard {
+    width: calc(100% - 84px) !important;
     max-width: 1500px;
-    margin: 0 auto;
-    background: #FFF9F5;
     min-height: 100vh;
-    box-shadow: 0 0 20px rgba(50, 10, 18, 0.12);
+    margin: 0 auto !important;
+    padding: 35px 4% !important;
+    background: #FFF9F5 !important;
+    box-shadow: 0 0 24px rgba(50, 10, 18, 0.16);
 }
 
-/* Keep content cards clean */
+/* Keep dashboard cards clean */
 .dashboard-card,
 .calendar-card,
 .stat-card {
     background-color: #FFFCFA;
 }
 
-/* Mobile spacing */
 @media (max-width: 600px) {
-    .dashboard {
-        width: calc(100% - 14px);
+    main.dashboard {
+        width: calc(100% - 28px) !important;
+        padding: 24px 14px !important;
     }
 }
+
+}
+
 
