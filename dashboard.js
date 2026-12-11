@@ -266,8 +266,8 @@ async function initializeDashboardCharts() {
                     datasets: [{
                         label: "Academic Average",
                         data: progressGrades,
-                        borderColor: "#78977B",
-                        backgroundColor: "rgba(120, 151, 123, 0.15)",
+                      borderColor: "#70232D",
+backgroundColor: "rgba(223, 162, 178, 0.20)",
                         fill: true,
                         tension: 0.3,
                         pointRadius: 5,
