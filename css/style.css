@@ -1,36 +1,52 @@
 
 /* =========================================================
-   ARALYTICS — BURGUNDY EDITORIAL THEME
-   Main background: Untitled design (3).png
+   ARALYTICS — BURGUNDY & IVORY EDITORIAL DESIGN
+   Complete stylesheet
+   Background: ../assets/Untitled design (3).png
 ========================================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Pinyon+Script&display=swap');
 
 /* =========================================================
-   1. GLOBAL VARIABLES
+   1. COLOR SYSTEM
 ========================================================= */
 
 :root {
     --burgundy: #51151B;
+    --burgundy-dark: #3D0D13;
     --wine: #70232D;
     --wine-light: #91464A;
-    --rose: #DFA2B2;
-    --blush: #F5E2E5;
+
+    --gold: #C5A46D;
+    --champagne: #D6A477;
+    --gold-light: #EBCBA9;
+
     --ivory: #FFF9F5;
     --cream: #F8EFE8;
-    --gold: #C5A46D;
-    --gold-light: #EBCBA9;
+    --blush: #F5E2E5;
+    --rose: #DFA2B2;
+
     --text: #4D2930;
     --muted: #96777B;
     --border: #EAD4D4;
 
     --display: 'Cormorant Garamond', Georgia, serif;
     --body: 'DM Sans', Arial, sans-serif;
-    --interface: 'Montserrat', sans-serif;
+    --editorial: 'Lora', Georgia, serif;
+    --interface: 'Montserrat', Arial, sans-serif;
+
+    --gold-gradient: linear-gradient(
+        110deg,
+        #70232D,
+        #A35450 55%,
+        #D6A477
+    );
+
+    --card-shadow: 0 5px 18px rgba(81, 21, 27, 0.07);
 }
 
 /* =========================================================
-   2. RESET AND PAGE BACKGROUND
+   2. GLOBAL RESET AND PAGE BACKGROUND
 ========================================================= */
 
 * {
@@ -52,17 +68,20 @@ body {
 
     background-color: var(--burgundy);
 
-    /* YOUR ACTUAL BACKGROUND IMAGE */
-    background-image:
-        url("../assets/images/Untitled%20design%20(3).png");
-
-    background-position: center center;
+    /* YOUR ACTUAL UPLOADED IMAGE */
+    background-image: url("../assets/Untitled%20design%20(3).png");
+    background-position: center top;
     background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     color: var(--burgundy);
     font-family: var(--display);
     font-weight: 600;
@@ -76,10 +95,13 @@ p {
 a {
     color: inherit;
     text-decoration: none;
-    transition: .22s ease;
+    transition: color 0.2s ease;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
     font: inherit;
 }
 
@@ -93,51 +115,50 @@ button {
 
 header,
 .site-header {
+    position: relative;
+    z-index: 10;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
+
     padding: 20px 7%;
 
-    background: rgba(81, 21, 27, .97);
+    background: rgba(61, 13, 19, 0.96);
     color: var(--ivory);
 
-    border-bottom: 2px solid var(--gold);
-    box-shadow: 0 5px 20px rgba(30, 5, 10, .2);
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 5px 20px rgba(35, 7, 12, 0.18);
 }
 
 header h2,
 header h2 a,
 .brand {
     color: var(--ivory);
-    font-family: var(--display);
-    font-size: 34px;
-    font-weight: 700;
-    letter-spacing: .035em;
-}
-
-body > header h2 a {
     font-family: 'Pinyon Script', cursive;
     font-size: 38px;
-    font-weight: normal;
+    font-weight: 400;
+    line-height: 1.2;
 }
 
 nav,
 .main-nav {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 25px;
 }
 
 nav a,
 .main-nav a {
     position: relative;
     padding: 7px 0;
+
     color: var(--ivory);
     font-family: var(--interface);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: .5px;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
 }
 
@@ -147,10 +168,12 @@ nav a:not(.signup)::after,
     position: absolute;
     left: 0;
     bottom: 0;
+
     width: 0;
     height: 2px;
+
     background: var(--gold-light);
-    transition: width .22s ease;
+    transition: width 0.2s ease;
 }
 
 nav a:hover,
@@ -163,6 +186,10 @@ nav a:hover::after,
     width: 100%;
 }
 
+nav a.signup::after {
+    display: none;
+}
+
 /* =========================================================
    4. BUTTONS
 ========================================================= */
@@ -172,27 +199,26 @@ nav a:hover::after,
 .login-button,
 .add-button,
 .calculate-button,
-.quarter-button {
-    display: inline-block;
+.quarter-button,
+.calendar-add-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
     padding: 12px 23px;
+
     color: #FFFAF6;
+    background: var(--gold-gradient);
 
-    background: linear-gradient(
-        110deg,
-        #70232D,
-        #91464A 55%,
-        #D6A477
-    );
-
-    border: 1px solid rgba(255, 226, 197, .58);
+    border: 1px solid rgba(255, 226, 197, 0.6);
     border-radius: 28px;
 
     font-family: var(--body);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
 
-    box-shadow: 0 6px 18px rgba(35, 7, 12, .2);
-    transition: .22s ease;
+    box-shadow: 0 5px 16px rgba(35, 7, 12, 0.16);
+    transition: 0.22s ease;
 }
 
 .signup:hover,
@@ -200,24 +226,18 @@ nav a:hover::after,
 .login-button:hover,
 .add-button:hover,
 .calculate-button:hover,
-.quarter-button:hover {
+.quarter-button:hover,
+.calendar-add-button:hover {
     filter: brightness(1.1);
     transform: translateY(-2px);
-    box-shadow: 0 9px 24px rgba(214, 164, 119, .25);
+    box-shadow: 0 8px 22px rgba(214, 164, 119, 0.22);
 }
 
 header nav a.signup {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     min-width: 112px;
-    padding: 10px 20px;
+    padding: 11px 20px;
     border-radius: 30px;
     white-space: nowrap;
-}
-
-header nav a.signup::after {
-    display: none;
 }
 
 /* =========================================================
@@ -225,29 +245,40 @@ header nav a.signup::after {
 ========================================================= */
 
 .hero {
+    min-height: 75vh;
     padding: 120px 20px 130px;
     text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .tagline {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+
     color: var(--gold-light);
-    font-size: 11px;
+    font-family: var(--interface);
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: .2em;
+    letter-spacing: 3px;
     text-transform: uppercase;
 }
 
 .hero h1 {
+    max-width: 850px;
     margin-bottom: 22px;
+
     color: var(--ivory);
-    font-size: clamp(43px, 5.6vw, 68px);
+    font-size: clamp(43px, 6vw, 72px);
     line-height: 1.02;
 }
 
 .description {
     max-width: 570px;
     margin: 0 auto 30px;
+
     color: var(--ivory);
     line-height: 1.8;
 }
@@ -265,14 +296,18 @@ header nav a.signup::after {
 }
 
 .icon-button {
+    width: 45px;
+    height: 45px;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 45px;
-    height: 45px;
+
     border: 1px solid var(--gold);
     border-radius: 50%;
+
     color: var(--ivory);
+    background: transparent;
 }
 
 .icon-button:hover {
@@ -286,14 +321,11 @@ header nav a.signup::after {
 }
 
 .about {
-    padding: 65px 20px;
+    padding: 70px 20px;
     text-align: center;
-    background: linear-gradient(
-        130deg,
-        rgba(128, 57, 57, .88),
-        rgba(65, 18, 26, .94)
-    );
-    border-top: 1px solid var(--gold);
+
+    background: rgba(61, 13, 19, 0.94);
+    border-top: 2px solid var(--gold);
 }
 
 .about h2 {
@@ -305,6 +337,7 @@ header nav a.signup::after {
 .about p {
     max-width: 620px;
     margin: auto;
+    color: var(--cream);
     line-height: 1.8;
 }
 
@@ -312,15 +345,18 @@ footer,
 .site-footer {
     padding: 25px;
     text-align: center;
-    color: var(--ivory);
+    color: var(--cream);
     font-size: 12px;
 }
 
 /* =========================================================
-   6. SHARED PANELS
+   6. SHARED CARDS AND PANELS
 ========================================================= */
 
 .login-card,
+.stat-card,
+.dashboard-card,
+.subject-card,
 .calculator-card,
 .goal-card,
 .add-subject-form,
@@ -332,48 +368,50 @@ footer,
 .semester-card,
 .period-card,
 .progress-card,
-.result-box {
+.result-box,
+.calendar-card,
+.calendar-events-card {
     position: relative;
-    color: var(--ivory);
-    background: linear-gradient(
-        145deg,
-        rgba(139, 72, 69, .94),
-        rgba(72, 20, 29, .97)
-    );
-    border: 1px solid rgba(235, 203, 169, .48);
-    border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(28, 5, 11, .2);
-    backdrop-filter: blur(10px);
+
+    color: var(--text);
+    background: rgba(255, 252, 250, 0.97);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    box-shadow: var(--card-shadow);
 }
 
 .stat-card,
 .dashboard-card,
-.subject-card {
-    position: relative;
-    background: #FFFCFA;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    box-shadow: 0 5px 18px rgba(81, 21, 27, .06);
-    transition: .24s ease;
+.subject-card,
+.goal-card,
+.grade-card,
+.semester-card,
+.period-card {
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .stat-card:hover,
 .dashboard-card:hover,
-.subject-card:hover {
+.subject-card:hover,
+.goal-card:hover {
     transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(81, 21, 27, 0.12);
     border-color: var(--gold);
-    box-shadow: 0 12px 28px rgba(81, 21, 27, .12);
 }
 
 /* =========================================================
-   7. LOGIN AND PROFILE
+   7. LOGIN AND PROFILE FORMS
 ========================================================= */
 
 .login-container {
     min-height: 80vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     padding: 40px 20px;
 }
 
@@ -381,6 +419,10 @@ footer,
     width: 100%;
     max-width: 430px;
     padding: 40px;
+
+    background: rgba(81, 21, 27, 0.96);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
 }
 
 .login-card h1 {
@@ -391,7 +433,7 @@ footer,
 
 .login-description {
     margin-bottom: 28px;
-    color: var(--muted);
+    color: var(--cream);
 }
 
 .login-card form:not([hidden]) {
@@ -414,15 +456,17 @@ footer,
 .academic-selection select,
 .component-item input,
 .assessment-table input,
-input,
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
 select,
 textarea {
     width: 100%;
     padding: 12px 13px;
-    color: var(--burgundy);
-    background: rgba(255, 247, 240, .97);
-    border: 1px solid rgba(214, 164, 119, .7);
-    border-radius: 8px;
+
+    color: var(--text);
+    background: #FFFCFA;
+
+    border: 1px solid rgba(197, 164, 109, 0.65);
+    border-radius: 5px;
 }
 
 .login-card input {
@@ -437,7 +481,7 @@ textarea {
 .register-text {
     margin-top: 24px;
     text-align: center;
-    color: var(--muted);
+    color: var(--cream);
     font-size: 13px;
 }
 
@@ -449,60 +493,54 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-    outline: 2px solid var(--gold-light);
+    outline: 2px solid var(--gold);
     outline-offset: 2px;
-    box-shadow: 0 0 0 4px rgba(232, 195, 157, .14);
+    box-shadow: 0 0 0 4px rgba(197, 164, 109, 0.12);
 }
 
 /* =========================================================
-   8. DASHBOARD
+   8. DASHBOARD LAYOUT
 ========================================================= */
 
 .dashboard {
     width: 100%;
     max-width: 1500px;
-    margin: 0 auto;
-    padding: 42px 6%;
-}
 
-/* Ivory content panel over the background image */
-body > main.dashboard {
-    width: calc(100% - 100px);
-    max-width: 1500px;
-    min-height: 100vh;
     margin: 0 auto;
-    padding: 35px 4%;
-    background: var(--ivory);
-    box-shadow: 0 0 24px rgba(50, 10, 18, .16);
+    padding: 42px clamp(22px, 6%, 90px) 80px;
 }
 
 .welcome {
     position: relative;
     overflow: hidden;
-    margin-bottom: 28px;
+
+    margin-bottom: 30px;
     padding: 42px;
 
     background: var(--burgundy);
+    color: var(--ivory);
+
     border: 1px solid var(--gold);
     border-radius: 5px;
-    box-shadow: 0 8px 24px rgba(81, 21, 27, .12);
+
+    box-shadow: 0 8px 24px rgba(81, 21, 27, 0.14);
 }
 
 .welcome::after {
     content: "✧";
+
     position: absolute;
     right: 35px;
     bottom: 8px;
-    color: rgba(223, 162, 178, .18);
+
+    color: rgba(223, 162, 178, 0.18);
     font-size: 100px;
+
     pointer-events: none;
 }
 
 .welcome .tagline {
     color: var(--rose);
-    font-family: var(--interface);
-    font-size: 10px;
-    letter-spacing: 3px;
 }
 
 .welcome h1 {
@@ -515,11 +553,9 @@ body > main.dashboard {
     color: #F0DADD;
 }
 
-/* Statistics */
-
 .stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 30px;
 }
@@ -532,26 +568,27 @@ body > main.dashboard {
 .stat-card p {
     color: var(--muted);
     font-family: var(--interface);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
-    letter-spacing: .5px;
 }
 
 .stat-card h2,
 .stat-card strong {
     display: block;
     margin: 13px 0;
+
     color: var(--burgundy);
-    font: 700 36px/1 var(--display);
+    font-family: var(--display);
+    font-size: 38px;
+    font-weight: 700;
 }
 
 .stat-card span {
     color: var(--muted);
     font-size: 11px;
 }
-
-/* Dashboard cards and charts */
 
 .dashboard-content {
     display: grid;
@@ -561,50 +598,60 @@ body > main.dashboard {
 }
 
 .dashboard-card {
+    min-width: 0;
     padding: 27px;
 }
 
 .dashboard-card h2 {
     display: inline-block;
-    padding-bottom: 10px;
+
     margin-bottom: 13px;
+    padding-bottom: 10px;
+
     color: var(--burgundy);
     font-size: 29px;
+
     border-bottom: 1px solid var(--gold);
 }
 
 .dashboard-card p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .chart-placeholder {
     height: 250px;
     margin-top: 20px;
+    padding: 15px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     color: var(--burgundy);
     background: var(--cream);
-    border-radius: 10px;
+    border-radius: 6px;
 }
 
 .chart-container {
     position: relative;
     width: 100%;
     height: 280px;
-    min-height: 260px;
     margin-top: 25px;
 }
 
-.chart-container canvas {
+.chart-container canvas,
+.dashboard-card canvas,
+.progress-card canvas {
     max-width: 100%;
 }
 
 .subject-item {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 15px;
+
     padding: 16px 0;
     border-bottom: 1px solid #F0E3E2;
 }
@@ -633,151 +680,19 @@ body > main.dashboard {
 
 .progress-card {
     margin-bottom: 34px;
-}
-
-/* =========================================================
-   9. ACADEMIC SELECTION
-========================================================= */
-
-.academic-selection {
     padding: 25px;
-    margin: 25px 0;
 }
 
-.academic-selection h2,
-.quarter-selection h2 {
-    margin-bottom: 15px;
-    font-size: 29px;
-}
-
-.academic-selection select {
-    background: var(--ivory);
-}
-
-.grade-selection,
-.semester-selection,
-.period-selection {
-    width: 100%;
-    margin-top: 35px;
-}
-
-.section-heading {
-    width: 100%;
-    margin-bottom: 28px;
-    text-align: left;
-}
-
-.section-heading h2 {
-    margin-bottom: 5px;
-    font-size: 32px;
-}
-
-.section-heading p {
-    color: var(--muted);
-}
-
-.grade-grid,
-.semester-grid,
-.period-grid {
-    display: grid;
-    width: 100%;
-    max-width: none;
-    gap: 24px;
-}
-
-.grade-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.semester-grid,
-.period-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.grade-card,
-.semester-card,
-.period-card {
-    width: 100%;
-    min-height: 165px;
-    padding: 30px;
-    text-align: left;
-    cursor: pointer;
-    color: var(--ivory);
-    transition: .24s ease;
-}
-
-.grade-card:hover,
-.semester-card:hover,
-.period-card:hover {
-    background: linear-gradient(
-        145deg,
-        rgba(158, 85, 76, .98),
-        rgba(87, 27, 36, .98)
-    );
-    border-color: var(--gold-light);
-    transform: translateY(-3px);
-}
-
-.grade-number,
-.semester-number,
-.period-icon {
-    display: block;
-    color: var(--gold-light);
-    font: 700 39px/1 var(--display);
-}
-
-.grade-card h3,
-.semester-card h3,
-.period-card h3 {
-    margin: 12px 0 5px;
-    color: var(--ivory);
-    font-size: 25px;
-}
-
-.grade-card p,
-.semester-card p,
-.period-card p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.selection-message {
-    margin-top: 20px;
+.progress-card h2 {
     color: var(--burgundy);
-    font-weight: 600;
 }
 
-.back-button {
-    margin-bottom: 28px;
-    color: var(--burgundy);
-    background: none;
-    border: 0;
-    font-weight: 600;
-}
-
-.back-button:hover {
-    color: var(--wine-light);
-    text-decoration: underline;
-}
-
-.quarter-selection {
-    margin: 30px 0;
-}
-
-.quarter-options {
-    display: flex;
-    gap: 15px;
-    margin-top: 15px;
-}
-
-.quarter-button {
-    flex: 1;
-    border-radius: 10px;
-    background: var(--burgundy);
+.progress-card p {
+    color: var(--muted);
 }
 
 /* =========================================================
-   10. SUBJECTS
+   9. SUBJECTS
 ========================================================= */
 
 .subject-controls {
@@ -785,10 +700,12 @@ body > main.dashboard {
     justify-content: space-between;
     align-items: center;
     gap: 15px;
+
     margin: 30px 0 25px;
 }
 
 .subject-controls h2 {
+    color: var(--burgundy);
     font-size: 31px;
 }
 
@@ -798,7 +715,7 @@ body > main.dashboard {
 
 .subject-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
 }
 
@@ -822,8 +739,10 @@ body > main.dashboard {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     margin-top: 24px;
     padding-top: 15px;
+
     border-top: 1px solid var(--border);
 }
 
@@ -834,7 +753,8 @@ body > main.dashboard {
 
 .subject-grade strong {
     color: var(--burgundy);
-    font: 700 30px var(--display);
+    font-family: var(--display);
+    font-size: 30px;
 }
 
 .empty-subjects {
@@ -844,7 +764,7 @@ body > main.dashboard {
 }
 
 /* =========================================================
-   11. CALCULATOR AND GOALS
+   10. CALCULATOR AND GOALS
 ========================================================= */
 
 .calculator-card,
@@ -857,7 +777,7 @@ body > main.dashboard {
 .goal-card h2,
 .add-subject-form h2 {
     margin-bottom: 10px;
-    color: var(--ivory);
+    color: var(--burgundy);
     font-size: 29px;
 }
 
@@ -882,6 +802,10 @@ body > main.dashboard {
     gap: 8px;
 }
 
+.input-group label {
+    color: var(--burgundy);
+}
+
 .calculate-button {
     margin-top: 15px;
 }
@@ -893,7 +817,7 @@ body > main.dashboard {
 }
 
 .result-box h3 {
-    color: var(--ivory);
+    color: var(--burgundy);
     font-size: 17px;
     font-weight: 500;
 }
@@ -901,8 +825,10 @@ body > main.dashboard {
 .result-box strong {
     display: block;
     margin-top: 10px;
-    color: var(--gold-light);
-    font: 700 42px var(--display);
+
+    color: var(--burgundy);
+    font-family: var(--display);
+    font-size: 42px;
 }
 
 .goal-form {
@@ -910,6 +836,29 @@ body > main.dashboard {
     grid-template-columns: 1fr 1fr;
     gap: 22px;
     margin-bottom: 25px;
+}
+
+.goal-card button,
+.goal-form button,
+.goal-card input[type="submit"],
+.goal-form input[type="submit"] {
+    color: #FFFAF6;
+    background: var(--gold-gradient);
+    border: 1px solid rgba(255, 226, 197, 0.52);
+    border-radius: 28px;
+
+    font-family: var(--body);
+    font-weight: 600;
+
+    transition: 0.25s ease;
+}
+
+.goal-card button:hover,
+.goal-form button:hover,
+.goal-card input[type="submit"]:hover,
+.goal-form input[type="submit"]:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
 }
 
 .add-subject-form {
@@ -925,10 +874,12 @@ body > main.dashboard {
 .remove-button {
     margin-top: 12px;
     padding: 9px 14px;
+
     color: white;
     background: #A94E55;
+
     border: 0;
-    border-radius: 7px;
+    border-radius: 5px;
     font-size: 13px;
 }
 
@@ -936,26 +887,147 @@ body > main.dashboard {
     background: #C16A70;
 }
 
-.goal-card button,
-.goal-form button,
-.goal-card input[type="submit"],
-.goal-form input[type="submit"] {
-    color: #FFFAF6 !important;
-    background: linear-gradient(110deg, #70232D, #D6A477) !important;
-    border: 1px solid rgba(255, 226, 197, .52) !important;
-    border-radius: 28px;
-    font-family: var(--interface);
-    font-weight: 600;
-    transition: .25s ease;
+/* =========================================================
+   11. ACADEMIC SELECTION
+========================================================= */
+
+.academic-selection {
+    margin: 25px 0;
+    padding: 25px;
 }
 
-.goal-card button:hover,
-.goal-form button:hover,
-.goal-card input[type="submit"]:hover,
-.goal-form input[type="submit"]:hover {
-    filter: brightness(1.12);
-    transform: translateY(-2px);
-    box-shadow: 0 7px 22px rgba(214, 164, 119, .24);
+.academic-selection h2,
+.quarter-selection h2 {
+    margin-bottom: 15px;
+    color: var(--burgundy);
+    font-size: 29px;
+}
+
+.academic-selection select {
+    background: var(--ivory);
+}
+
+.quarter-selection {
+    margin: 30px 0;
+}
+
+.quarter-options {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.quarter-button {
+    flex: 1;
+    border-radius: 8px;
+}
+
+.grade-selection,
+.semester-selection,
+.period-selection {
+    width: 100%;
+    margin-top: 35px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    margin-bottom: 5px;
+    color: var(--burgundy);
+    font-size: 32px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.grade-grid,
+.semester-grid,
+.period-grid {
+    display: grid;
+    width: 100%;
+    gap: 22px;
+}
+
+.grade-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.semester-grid,
+.period-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grade-card,
+.semester-card,
+.period-card {
+    width: 100%;
+    min-height: 155px;
+    padding: 28px;
+
+    text-align: left;
+    cursor: pointer;
+
+    color: var(--burgundy);
+    border-top: 3px solid var(--gold);
+}
+
+.grade-card:hover,
+.semester-card:hover,
+.period-card:hover {
+    background: var(--blush);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.grade-number,
+.semester-number,
+.period-icon {
+    display: block;
+
+    color: var(--burgundy);
+    font-family: var(--display);
+    font-size: 39px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.grade-card h3,
+.semester-card h3,
+.period-card h3 {
+    margin: 12px 0 5px;
+    color: var(--burgundy);
+    font-size: 25px;
+}
+
+.grade-card p,
+.semester-card p,
+.period-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.selection-message {
+    margin-top: 20px;
+    color: var(--burgundy);
+    font-weight: 600;
+}
+
+.back-button {
+    margin-bottom: 25px;
+
+    color: var(--burgundy);
+    background: transparent;
+    border: 0;
+
+    font-weight: 600;
+}
+
+.back-button:hover {
+    color: var(--wine-light);
+    text-decoration: underline;
 }
 
 /* =========================================================
@@ -964,9 +1036,9 @@ body > main.dashboard {
 
 .grading-components,
 .assessment-section {
-    padding: 25px;
     margin-bottom: 28px;
-    border-top: 2px solid var(--gold);
+    padding: 25px;
+    border-top: 3px solid var(--gold);
 }
 
 .component-item {
@@ -974,8 +1046,9 @@ body > main.dashboard {
     grid-template-columns: 1fr 110px 40px;
     align-items: center;
     gap: 12px;
+
     padding: 12px 0;
-    border-bottom: 1px solid rgba(235, 203, 169, .25);
+    border-bottom: 1px solid var(--border);
 }
 
 .component-item input {
@@ -983,14 +1056,14 @@ body > main.dashboard {
 }
 
 .component-weight {
-    color: var(--gold-light);
     text-align: center;
+    color: var(--burgundy);
 }
 
 .delete-component,
 .assessment-delete {
-    color: #F2A6A6;
-    background: none;
+    color: #A94E55;
+    background: transparent;
     border: 0;
     font-size: 20px;
 }
@@ -999,9 +1072,10 @@ body > main.dashboard {
 .assessment-average {
     margin: 20px 0;
     padding: 16px;
-    background: rgba(214, 164, 119, .13);
-    border: 1px solid rgba(214, 164, 119, .4);
-    border-radius: 10px;
+
+    background: var(--cream);
+    border: 1px solid rgba(197, 164, 109, 0.45);
+    border-radius: 6px;
 }
 
 .component-total p {
@@ -1011,25 +1085,23 @@ body > main.dashboard {
 
 .component-total h3 {
     margin: 5px 0;
-    color: var(--gold-light);
+    color: var(--burgundy);
     font-size: 25px;
 }
 
 .assessment-component {
     margin-top: 25px;
     overflow: hidden;
+
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 7px;
 }
 
 .assessment-component-header {
     padding: 16px;
-    background: linear-gradient(
-        110deg,
-        rgba(122, 39, 43, .98),
-        rgba(151, 76, 69, .95)
-    );
-    border-bottom: 1px solid var(--gold);
+
+    background: var(--burgundy);
+    border-bottom: 2px solid var(--gold);
 }
 
 .assessment-component-header h3 {
@@ -1039,7 +1111,7 @@ body > main.dashboard {
 
 .assessment-component-header p {
     margin-top: 5px;
-    color: var(--muted);
+    color: var(--cream);
     font-size: 13px;
 }
 
@@ -1056,15 +1128,18 @@ body > main.dashboard {
 .assessment-table th,
 .assessment-table td {
     padding: 12px;
-    color: var(--text);
     text-align: left;
+    color: var(--text);
     border-bottom: 1px solid var(--border);
 }
 
 .assessment-table th {
     color: var(--burgundy);
-    font-size: 11px;
-    letter-spacing: .08em;
+    background: var(--cream);
+
+    font-family: var(--interface);
+    font-size: 10px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
@@ -1074,8 +1149,8 @@ body > main.dashboard {
 
 .assessment-average {
     margin: 0;
-    color: var(--burgundy);
     text-align: right;
+    color: var(--burgundy);
 }
 
 .assessment-actions {
@@ -1100,6 +1175,7 @@ body > main.dashboard {
 
 .calendar-heading h2 {
     color: var(--burgundy);
+    font-family: var(--display);
     font-size: 34px;
     font-weight: 600;
 }
@@ -1107,12 +1183,13 @@ body > main.dashboard {
 .calendar-heading p:not(.tagline) {
     margin-top: 5px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .calendar-heading .tagline,
 .calendar-events-card .tagline {
     margin-bottom: 6px;
+
     color: #B77B8A;
     font-family: var(--interface);
     font-size: 10px;
@@ -1121,37 +1198,24 @@ body > main.dashboard {
 }
 
 .calendar-add-button {
-    padding: 12px 20px;
-    color: white;
+    border-radius: 5px;
     background: var(--burgundy);
-    border: 1px solid var(--gold);
-    border-radius: 4px;
-    font-family: var(--interface);
-    font-size: 12px;
-    font-weight: 600;
-    transition: .2s ease;
-}
-
-.calendar-add-button:hover {
-    background: var(--wine);
-    transform: translateY(-2px);
 }
 
 .calendar-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(260px, .8fr);
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.8fr);
     align-items: start;
     gap: 20px;
 }
 
-.calendar-card,
-.calendar-events-card {
+.calendar-card {
     min-width: 0;
     padding: 24px;
-    background: #FFFCFA;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    box-shadow: 0 5px 18px rgba(81, 21, 27, .045);
+}
+
+.calendar-events-card {
+    padding: 24px;
 }
 
 .calendar-toolbar {
@@ -1170,10 +1234,13 @@ body > main.dashboard {
 .calendar-toolbar button {
     width: 36px;
     height: 36px;
+
     color: var(--burgundy);
     background: var(--blush);
+
     border: 1px solid var(--border);
     border-radius: 50%;
+
     font-size: 25px;
     line-height: 1;
 }
@@ -1195,6 +1262,7 @@ body > main.dashboard {
 
 .calendar-weekdays span {
     padding: 8px 0;
+
     color: var(--muted);
     font-family: var(--interface);
     font-size: 10px;
@@ -1204,19 +1272,24 @@ body > main.dashboard {
 }
 
 .calendar-day {
+    min-width: 0;
+    min-height: 65px;
+    padding: 8px 3px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
     gap: 8px;
-    min-width: 0;
-    min-height: 65px;
-    padding: 8px 3px;
+
     color: var(--text);
     background: #FFFCFA;
+
     border: 1px solid #F0E5E3;
     border-radius: 4px;
-    transition: .15s ease;
+
+    cursor: pointer;
+    transition: 0.15s ease;
 }
 
 .calendar-day:hover {
@@ -1262,18 +1335,34 @@ body > main.dashboard {
     border-radius: 50%;
 }
 
-.exam-dot { background-color: #9A3445; }
-.quiz-dot { background-color: #C58B43; }
-.assignment-dot { background-color: #A66D91; }
-.school-dot { background-color: #728A77; }
-.other-dot { background-color: #8E829C; }
+.exam-dot {
+    background-color: #9A3445;
+}
+
+.quiz-dot {
+    background-color: #C58B43;
+}
+
+.assignment-dot {
+    background-color: #A66D91;
+}
+
+.school-dot {
+    background-color: #728A77;
+}
+
+.other-dot {
+    background-color: #8E829C;
+}
 
 .calendar-legend {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+
     margin-top: 20px;
     padding-top: 16px;
+
     border-top: 1px solid var(--border);
 }
 
@@ -1281,6 +1370,7 @@ body > main.dashboard {
     display: flex;
     align-items: center;
     gap: 6px;
+
     color: var(--muted);
     font-family: var(--interface);
     font-size: 10px;
@@ -1300,6 +1390,7 @@ body > main.dashboard {
 .calendar-event-card {
     padding: 13px;
     margin-bottom: 10px;
+
     background: #FFFCFA;
     border: 1px solid #F0E1E1;
     border-left: 3px solid var(--rose);
@@ -1320,17 +1411,21 @@ body > main.dashboard {
 
 .calendar-event-card p {
     margin-top: 7px;
+
     color: var(--muted);
     font-size: 12px;
     line-height: 1.5;
+
     overflow-wrap: anywhere;
 }
 
 .event-category {
     flex-shrink: 0;
     padding: 4px 6px;
+
     color: var(--burgundy);
     background: var(--blush);
+
     border-radius: 20px;
     font-family: var(--interface);
     font-size: 9px;
@@ -1346,6 +1441,7 @@ body > main.dashboard {
     color: var(--wine);
     background: transparent;
     border: none;
+
     font-family: var(--interface);
     font-size: 11px;
     font-weight: 600;
@@ -1367,11 +1463,14 @@ body > main.dashboard {
     position: fixed;
     inset: 0;
     z-index: 9999;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     padding: 20px;
-    background: rgba(35, 9, 14, .65);
+    background: rgba(35, 9, 14, 0.65);
+
     overflow-y: auto;
 }
 
@@ -1380,11 +1479,14 @@ body > main.dashboard {
     max-width: 520px;
     max-height: 90vh;
     overflow-y: auto;
+
     padding: 28px;
+
     background: var(--ivory);
     border: 1px solid var(--gold);
     border-radius: 6px;
-    box-shadow: 0 15px 50px rgba(0, 0, 0, .2);
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
 }
 
 .event-modal-heading {
@@ -1414,6 +1516,7 @@ body > main.dashboard {
 
 .event-modal-content label {
     margin-top: 8px;
+
     color: var(--burgundy);
     font-family: var(--interface);
     font-size: 11px;
@@ -1425,10 +1528,13 @@ body > main.dashboard {
 .event-modal-content textarea {
     width: 100%;
     padding: 11px 12px;
+
     color: var(--text);
     background: white;
+
     border: 1px solid var(--border);
     border-radius: 4px;
+
     font: inherit;
     font-size: 13px;
 }
@@ -1461,8 +1567,10 @@ body > main.dashboard {
 
 .event-cancel-button {
     padding: 12px 18px;
+
     color: var(--burgundy);
     background: white;
+
     border: 1px solid var(--border);
     border-radius: 4px;
 }
@@ -1476,9 +1584,9 @@ body > main.dashboard {
    15. RESPONSIVE DESIGN
 ========================================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
     .stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .dashboard-content {
@@ -1486,22 +1594,7 @@ body > main.dashboard {
     }
 
     .subject-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    header {
-        padding-left: 5%;
-        padding-right: 5%;
-    }
-}
-
-@media (max-width: 850px) {
-    .calendar-layout {
-        grid-template-columns: 1fr;
-    }
-
-    main.dashboard {
-        padding: 40px 5%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .grade-grid {
@@ -1509,31 +1602,53 @@ body > main.dashboard {
     }
 }
 
-@media (max-width: 700px) {
-    body {
-        background-attachment: scroll;
+@media (max-width: 850px) {
+    header,
+    .site-header {
+        padding-left: 5%;
+        padding-right: 5%;
     }
 
-    header {
-        flex-wrap: wrap;
-    }
-
-    nav {
-        flex-wrap: wrap;
-        gap: 15px;
+    .calendar-layout {
+        grid-template-columns: 1fr;
     }
 
     .dashboard {
-        padding: 32px 5%;
+        padding: 40px 5%;
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+
+    header,
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    nav,
+    .main-nav {
+        flex-wrap: wrap;
+        gap: 15px;
     }
 
     .calculator-inputs {
         grid-template-columns: 1fr;
     }
+
+    .grade-grid,
+    .semester-grid,
+    .period-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 600px) {
     .hero {
+        min-height: auto;
         padding: 85px 20px;
     }
 
@@ -1545,13 +1660,38 @@ body > main.dashboard {
         flex-wrap: wrap;
     }
 
-    .login-card {
-        padding: 28px;
+    header h2,
+    header h2 a,
+    .brand {
+        font-size: 30px;
     }
 
-    .subject-grid,
+    header nav {
+        gap: 12px;
+    }
+
+    header nav a {
+        font-size: 10px;
+    }
+
+    .dashboard {
+        padding: 30px 18px 60px;
+    }
+
+    .welcome {
+        padding: 28px 22px;
+        margin-bottom: 25px;
+    }
+
+    .welcome::after {
+        right: 12px;
+        font-size: 70px;
+    }
+
     .stats,
+    .subject-grid,
     .goal-form,
+    .grade-grid,
     .semester-grid,
     .period-grid {
         grid-template-columns: 1fr;
@@ -1567,6 +1707,10 @@ body > main.dashboard {
         padding: 22px;
     }
 
+    .login-card {
+        padding: 28px;
+    }
+
     .component-item {
         grid-template-columns: 1fr 75px 30px;
         gap: 7px;
@@ -1576,18 +1720,13 @@ body > main.dashboard {
         flex-direction: column;
     }
 
-    header h2,
-    header h2 a,
-    .brand {
-        font-size: 29px;
-    }
-
     .calendar-heading {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .calendar-card {
+    .calendar-card,
+    .calendar-events-card {
         padding: 15px;
     }
 
@@ -1615,40 +1754,18 @@ body > main.dashboard {
     .event-modal-content {
         padding: 20px;
     }
-
-    body > header {
-        padding: 16px 5%;
-    }
-
-    body > header nav {
-        gap: 12px;
-    }
-
-    body > header nav a {
-        font-size: 10px;
-    }
-
-    .welcome {
-        padding: 28px 22px;
-        margin-bottom: 40px;
-    }
-
-    body > main.dashboard {
-        width: calc(100% - 28px);
-        padding: 24px 14px;
-    }
-
-    .grade-grid,
-    #gradeScreen .grade-grid {
-        grid-template-columns: 1fr;
-    }
 }
+
+/* =========================================================
+   16. ACCESSIBILITY
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }
