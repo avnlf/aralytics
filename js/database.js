@@ -703,7 +703,7 @@
         // Academic goals
         getGoals,
         saveGoal,
-        deleteGoal
+        deleteGoal,
 
        
     // ==========================================
