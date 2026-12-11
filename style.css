@@ -1091,3 +1091,49 @@ body.inner-page main .remove-button {
     background-color: #A94E55 !important;
     color: #FFFFFF !important;
 }
+
+
+/* =========================================
+   BURGUNDY SELECTION BUTTONS
+========================================= */
+
+.dashboard .grade-card,
+.dashboard .semester-card,
+.dashboard .period-card,
+.dashboard .gwa-button {
+    background: #51151B !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border: 1px solid #51151B !important;
+}
+
+/* TEXT INSIDE SELECTION BUTTONS */
+.dashboard .grade-card h3,
+.dashboard .semester-card h3,
+.dashboard .period-card h3 {
+    color: #FFFFFF !important;
+}
+
+.dashboard .grade-card p,
+.dashboard .semester-card p,
+.dashboard .period-card p {
+    color: #F5E2E5 !important;
+}
+
+/* NUMBER AND ICON ACCENTS */
+.dashboard .grade-number,
+.dashboard .semester-number,
+.dashboard .period-icon {
+    color: #D6A477 !important;
+}
+
+/* HOVER */
+.dashboard .grade-card:hover,
+.dashboard .semester-card:hover,
+.dashboard .period-card:hover,
+.dashboard .gwa-button:hover {
+    background: #3D0D13 !important;
+    color: #FFFFFF !important;
+    border-color: #C5A46D !important;
+}
+
