@@ -1850,14 +1850,31 @@ body.inner-page header nav a::after {
 
 /* MAIN CONTENT */
 body.inner-page main.dashboard {
-    width: auto;
-    max-width: none;
-    min-height: 100vh;
+ /* FIX: INNER PAGE CONTENT POSITIONING */
 
-    margin-left: 245px;
-    padding: 45px clamp(25px, 5%, 75px);
+body.inner-page main.dashboard {
+    margin-left: 250px !important;
+    width: calc(100% - 250px) !important;
+    max-width: none !important;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 40px 45px !important;
+}
 
-    background: #FFFFFF !important;
+/* Keep inner page content from overflowing */
+body.inner-page main.dashboard > * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Smaller screens */
+@media (max-width: 700px) {
+    body.inner-page main.dashboard {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 25px 18px !important;
+    }
+}
 }
 
 /* HEADINGS */
