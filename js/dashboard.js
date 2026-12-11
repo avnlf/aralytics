@@ -462,6 +462,8 @@ if (progressCanvas) {
 
     }
 
+    console.log("Academic Progress Grades:", progressGrades);
+console.log("Academic Progress Subjects:", allSubjects);
     new Chart(progressCanvas, {
 
         type: "line",
