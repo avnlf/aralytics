@@ -704,6 +704,87 @@
         getGoals,
         saveGoal,
         deleteGoal
+
+       
+    // ==========================================
+    // ACADEMIC CALENDAR
+    // ==========================================
+
+    async getEvents(startDate, endDate) {
+        const user = await getCurrentUser();
+
+        if (!user) return [];
+
+        const { data, error } = await supabase
+            .from("academic_events")
+            .select("*")
+            .eq("user_id", user.id)
+            .gte("event_date", startDate)
+            .lte("event_date", endDate)
+            .order("event_date", { ascending: true })
+            .order("start_time", { ascending: true });
+
+        if (error) throw error;
+
+        return data || [];
+    },
+
+    async addEvent(eventData) {
+        const user = await getCurrentUser();
+
+        if (!user) throw new Error("Please log in first.");
+
+        const { data, error } = await supabase
+            .from("academic_events")
+            .insert({
+                ...eventData,
+                user_id: user.id
+            })
+            .select()
+            .single();
+
+        if (error) throw error;
+
+        return data;
+    },
+
+    async updateEvent(eventId, eventData) {
+        const user = await getCurrentUser();
+
+        if (!user) throw new Error("Please log in first.");
+
+        const { data, error } = await supabase
+            .from("academic_events")
+            .update({
+                ...eventData,
+                updated_at: new Date().toISOString()
+            })
+            .eq("id", eventId)
+            .eq("user_id", user.id)
+            .select()
+            .single();
+
+        if (error) throw error;
+
+        return data;
+    },
+
+    async deleteEvent(eventId) {
+        const user = await getCurrentUser();
+
+        if (!user) throw new Error("Please log in first.");
+
+        const { error } = await supabase
+            .from("academic_events")
+            .delete()
+            .eq("id", eventId)
+            .eq("user_id", user.id);
+
+        if (error) throw error;
+
+        return true;
+    },
+
     };
 
     console.log("Aralytics database helper loaded successfully!");
