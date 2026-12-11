@@ -1282,31 +1282,30 @@ body > header nav a:hover {
 
    
 /* ==========================================
-   ARALYTICS — VISIBLE STRIPED PAGE BACKGROUND
+   ARALYTICS — SIGNATURE STRIPED BACKGROUND
 ========================================== */
 
+/* Burgundy and ivory stripes behind the page */
 html,
 body {
     min-height: 100%;
 }
 
 body {
-    background-color: #8F1428 !important;
-    background-image: repeating-linear-gradient(
+    background: repeating-linear-gradient(
         90deg,
-        #8F1428 0px,
-        #8F1428 8px,
-        #FFF9F5 8px,
-        #FFF9F5 16px
-    ) !important;
-    background-size: auto !important;
-    background-repeat: repeat !important;
-    background-attachment: fixed;
+        #94172C 0px,
+        #94172C 9px,
+        #FFF9F5 9px,
+        #FFF9F5 18px
+    ) fixed !important;
 }
 
-/* Central ivory content panel */
-main.dashboard {
-    width: calc(100% - 84px) !important;
+/* Central ivory dashboard panel */
+body > main.dashboard {
+    display: block;
+    box-sizing: border-box;
+    width: calc(100% - 100px) !important;
     max-width: 1500px;
     min-height: 100vh;
     margin: 0 auto !important;
@@ -1315,20 +1314,19 @@ main.dashboard {
     box-shadow: 0 0 24px rgba(50, 10, 18, 0.16);
 }
 
-/* Keep dashboard cards clean */
-.dashboard-card,
-.calendar-card,
-.stat-card {
+/* Preserve the clean appearance of cards */
+body > main.dashboard .dashboard-card,
+body > main.dashboard .calendar-card,
+body > main.dashboard .stat-card {
     background-color: #FFFCFA;
 }
 
+/* Mobile */
 @media (max-width: 600px) {
-    main.dashboard {
+    body > main.dashboard {
         width: calc(100% - 28px) !important;
         padding: 24px 14px !important;
     }
 }
 
-}
-
-
+   
