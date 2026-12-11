@@ -1,0 +1,413 @@
+
+/* =========================================================
+   ARALYTICS — DASHBOARD EDITORIAL SIDEBAR
+   Dashboard-specific layout and visual styling
+========================================================= */
+
+:root {
+    --burgundy: #51151B;
+    --burgundy-dark: #3D0D13;
+    --wine: #70232D;
+    --gold: #C5A46D;
+    --gold-light: #EBCBA9;
+    --ivory: #FFF9F5;
+    --cream: #F8EFE8;
+    --blush: #F5E2E5;
+    --rose: #DFA2B2;
+}
+
+/* =========================================================
+   PAGE BACKGROUND
+   Recreated with CSS gradients — no image required
+========================================================= */
+
+body {
+    min-height: 100vh;
+    background-color: var(--burgundy);
+
+    background-image:
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            transparent 8.6%,
+            var(--ivory) 8.6%,
+            var(--ivory) 12.5%,
+            var(--burgundy-dark) 12.5%,
+            var(--burgundy-dark) 47.1%,
+            transparent 47.1%,
+            transparent 69.9%,
+            var(--ivory) 69.9%,
+            var(--ivory) 90.4%,
+            var(--burgundy-dark) 90.4%,
+            var(--burgundy-dark) 100%
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #94172C 0px,
+            #94172C 5px,
+            #FFF9F5 5px,
+            #FFF9F5 10px
+        );
+
+    background-size: 100% 100%;
+    background-attachment: fixed;
+}
+
+/* =========================================================
+   MAIN SIDEBAR LAYOUT
+========================================================= */
+
+.dashboard-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: stretch;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.dashboard-sidebar {
+    position: sticky;
+    top: 0;
+
+    width: 250px;
+    height: 100vh;
+    min-height: 600px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 35px 22px 25px;
+
+    background: var(--burgundy-dark);
+    border-right: 2px solid var(--gold);
+
+    box-shadow: 5px 0 25px rgba(35, 7, 12, 0.16);
+
+    z-index: 100;
+}
+
+.sidebar-brand {
+    display: block;
+    margin: 0 0 55px 8px;
+
+    color: var(--ivory);
+    font-family: 'Pinyon Script', cursive;
+    font-size: 43px;
+    line-height: 1.2;
+}
+
+.sidebar-brand:hover {
+    color: var(--gold-light);
+}
+
+.sidebar-label {
+    margin: 0 0 15px 12px;
+
+    color: var(--gold-light);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    padding: 14px 15px;
+
+    color: var(--ivory);
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 5px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+
+    transition: all 0.2s ease;
+}
+
+.sidebar-nav a::after {
+    display: none;
+}
+
+.sidebar-nav a:hover {
+    color: var(--gold-light);
+    background: rgba(255, 249, 245, 0.08);
+    border-color: rgba(197, 164, 109, 0.3);
+    transform: translateX(3px);
+}
+
+.sidebar-nav a.active {
+    color: var(--burgundy);
+    background: var(--ivory);
+    border-color: var(--gold);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar-nav a.active:hover {
+    color: var(--burgundy);
+    background: var(--cream);
+}
+
+.sidebar-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 23px;
+    height: 23px;
+
+    font-size: 19px;
+    line-height: 1;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 22px 12px 8px;
+
+    border-top: 1px solid rgba(197, 164, 109, 0.4);
+}
+
+.sidebar-decoration {
+    display: block;
+    margin-bottom: 10px;
+
+    color: var(--gold);
+    font-size: 23px;
+}
+
+.sidebar-bottom p {
+    color: #E8D2D0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.35;
+}
+
+/* =========================================================
+   DASHBOARD CONTENT AREA
+========================================================= */
+
+.dashboard-shell > .dashboard {
+    width: 100%;
+    max-width: none;
+
+    min-width: 0;
+    margin: 0;
+    padding: 45px clamp(24px, 4vw, 65px) 75px;
+}
+
+/* =========================================================
+   DASHBOARD WELCOME PANEL
+========================================================= */
+
+.dashboard .welcome {
+    background: var(--burgundy);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+}
+
+.dashboard .welcome h1 {
+    color: var(--ivory);
+}
+
+.dashboard .welcome .tagline {
+    color: var(--gold-light);
+}
+
+/* =========================================================
+   DASHBOARD CARDS
+========================================================= */
+
+.dashboard .stat-card,
+.dashboard .dashboard-card,
+.dashboard .calendar-card {
+    background: rgba(255, 249, 245, 0.98);
+    border: 1px solid #EAD4D4;
+    border-radius: 6px;
+}
+
+.dashboard .stat-card {
+    border-top: 3px solid var(--gold);
+}
+
+.dashboard .stat-card h2 {
+    color: var(--burgundy);
+}
+
+.dashboard .dashboard-card h2 {
+    color: var(--burgundy);
+    border-bottom-color: var(--gold);
+}
+
+.dashboard .subject-item strong,
+.dashboard .subject-item > div:first-child span {
+    color: var(--burgundy);
+}
+
+/* =========================================================
+   BUTTON CONTRAST
+   Burgundy surface = ivory text
+   Ivory surface = burgundy text
+========================================================= */
+
+.dashboard .calendar-add-button {
+    color: var(--ivory);
+    background: var(--burgundy);
+    border: 1px solid var(--gold);
+}
+
+.dashboard .calendar-add-button:hover {
+    color: var(--ivory);
+    background: var(--wine);
+}
+
+.dashboard .calendar-toolbar button {
+    color: var(--burgundy);
+    background: var(--ivory);
+    border: 1px solid var(--border);
+}
+
+.dashboard .calendar-toolbar button:hover {
+    color: var(--burgundy);
+    background: var(--blush);
+}
+
+.dashboard .event-cancel-button {
+    color: var(--burgundy);
+    background: var(--ivory);
+    border: 1px solid var(--border);
+}
+
+.dashboard .event-close-button {
+    color: var(--burgundy);
+}
+
+.dashboard .calendar-day {
+    color: var(--burgundy);
+    background: var(--ivory);
+}
+
+.dashboard .calendar-day.selected {
+    color: var(--ivory);
+    background: var(--burgundy);
+    border-color: var(--gold);
+}
+
+.dashboard .calendar-day.today {
+    color: var(--burgundy);
+    background: #FFF4DF;
+    border-color: var(--gold);
+}
+
+/* =========================================================
+   RESPONSIVE SIDEBAR
+========================================================= */
+
+@media (max-width: 1000px) {
+    .dashboard-shell {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .dashboard-sidebar {
+        width: 210px;
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .dashboard-shell > .dashboard {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .dashboard-shell {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        position: relative;
+        top: auto;
+
+        width: 100%;
+        height: auto;
+        min-height: 0;
+
+        padding: 17px 20px;
+
+        border-right: 0;
+        border-bottom: 2px solid var(--gold);
+    }
+
+    .sidebar-brand {
+        margin: 0 0 12px;
+        font-size: 35px;
+    }
+
+    .sidebar-label {
+        margin: 0 0 8px 3px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .sidebar-nav a {
+        flex: 1 1 auto;
+        justify-content: center;
+        width: auto;
+        padding: 10px;
+        font-size: 9px;
+    }
+
+    .sidebar-nav a:hover {
+        transform: none;
+    }
+
+    .sidebar-icon {
+        width: auto;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .dashboard-shell > .dashboard {
+        padding: 28px 18px 55px;
+    }
+}
+
+@media (max-width: 420px) {
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .sidebar-nav a {
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+        font-size: 8px;
+    }
+}
