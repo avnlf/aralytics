@@ -25,6 +25,51 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+
+/* ==========================================
+   ARALYTICS — SIGNATURE STRIPED BACKGROUND
+========================================== */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background: repeating-linear-gradient(
+        90deg,
+        #94172C 0px,
+        #94172C 9px,
+        #FFF9F5 9px,
+        #FFF9F5 18px
+    ) fixed !important;
+}
+
+body > main.dashboard {
+    display: block;
+    box-sizing: border-box;
+    width: calc(100% - 100px) !important;
+    max-width: 1500px;
+    min-height: 100vh;
+    margin: 0 auto !important;
+    padding: 35px 4% !important;
+    background: #FFF9F5 !important;
+    box-shadow: 0 0 24px rgba(50, 10, 18, 0.16);
+}
+
+body > main.dashboard .dashboard-card,
+body > main.dashboard .calendar-card,
+body > main.dashboard .stat-card {
+    background-color: #FFFCFA;
+}
+
+@media (max-width: 600px) {
+    body > main.dashboard {
+        width: calc(100% - 28px) !important;
+        padding: 24px 14px !important;
+    }
+}
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -1282,50 +1327,5 @@ body > header nav a:hover {
     }
 }
 
-/* ==========================================
-   ARALYTICS — SIGNATURE STRIPED BACKGROUND
-========================================== */
 
-/* Burgundy and ivory stripes behind the entire site */
-html,
-body {
-    min-height: 100%;
-}
-
-body {
-    background: repeating-linear-gradient(
-        90deg,
-        #94172C 0px,
-        #94172C 9px,
-        #FFF9F5 9px,
-        #FFF9F5 18px
-    ) fixed !important;
-}
-
-/* Central ivory dashboard panel */
-body > main.dashboard {
-    display: block;
-    box-sizing: border-box;
-    width: calc(100% - 100px) !important;
-    max-width: 1500px;
-    min-height: 100vh;
-    margin: 0 auto !important;
-    padding: 35px 4% !important;
-    background: #FFF9F5 !important;
-    box-shadow: 0 0 24px rgba(50, 10, 18, 0.16);
-}
-
-/* Clean card backgrounds */
-body > main.dashboard .dashboard-card,
-body > main.dashboard .calendar-card,
-body > main.dashboard .stat-card {
-    background-color: #FFFCFA;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    body > main.dashboard {
-        width: calc(100% - 28px) !important;
-        padding: 24px 14px !important;
-    }
-}
+  
