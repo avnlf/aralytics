@@ -1769,3 +1769,253 @@ textarea:focus {
         animation-duration: 0.01ms !important;
     }
 }
+
+
+/* =========================================================
+   ARALYTICS — INNER PAGES
+   Flat Burgundy & White Theme
+   Dashboard intentionally excluded
+========================================================= */
+
+body.inner-page {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    background-attachment: scroll;
+    color: #4D2930;
+}
+
+/* SIDEBAR */
+body.inner-page header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1000;
+
+    width: 245px;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 45px;
+
+    padding: 35px 25px;
+
+    background: #51151B !important;
+    color: #FFFFFF;
+
+    border: none;
+    border-right: 3px solid #C5A46D;
+    box-shadow: 4px 0 18px rgba(81, 21, 27, 0.10);
+}
+
+body.inner-page header h2,
+body.inner-page header h2 a {
+    color: #FFFFFF !important;
+    font-size: 36px;
+    text-align: center;
+}
+
+body.inner-page header nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+body.inner-page header nav a {
+    display: block;
+    padding: 13px 16px;
+
+    color: #FFFFFF !important;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+body.inner-page header nav a:hover,
+body.inner-page header nav a:focus {
+    color: #FFFFFF !important;
+    background: #70232D;
+}
+
+body.inner-page header nav a::after {
+    display: none !important;
+}
+
+/* MAIN CONTENT */
+body.inner-page main.dashboard {
+    width: auto;
+    max-width: none;
+    min-height: 100vh;
+
+    margin-left: 245px;
+    padding: 45px clamp(25px, 5%, 75px);
+
+    background: #FFFFFF !important;
+}
+
+/* HEADINGS */
+body.inner-page h1,
+body.inner-page h2,
+body.inner-page h3,
+body.inner-page h4 {
+    color: #51151B;
+}
+
+/* WELCOME AND INTRODUCTION */
+body.inner-page .welcome {
+    background: #51151B !important;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+}
+
+body.inner-page .welcome h1,
+body.inner-page .welcome h2 {
+    color: #FFFFFF !important;
+}
+
+/* BUTTONS */
+body.inner-page button,
+body.inner-page .button,
+body.inner-page .add-button,
+body.inner-page .calculate-button,
+body.inner-page .gwa-button,
+body.inner-page .quarter-button {
+    color: #FFFFFF !important;
+    background: #51151B !important;
+    background-image: none !important;
+
+    border: 1px solid #51151B;
+    border-radius: 7px;
+
+    box-shadow: none;
+}
+
+body.inner-page button:hover,
+body.inner-page .button:hover,
+body.inner-page .add-button:hover,
+body.inner-page .calculate-button:hover,
+body.inner-page .gwa-button:hover,
+body.inner-page .quarter-button:hover {
+    color: #FFFFFF !important;
+    background: #3D0D13 !important;
+    border-color: #3D0D13;
+}
+
+/* BACK BUTTON */
+body.inner-page .back-button {
+    color: #51151B !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* CARDS */
+body.inner-page .subject-card,
+body.inner-page .goal-card,
+body.inner-page .add-subject-form,
+body.inner-page .academic-selection,
+body.inner-page .grading-components,
+body.inner-page .assessment-section,
+body.inner-page .gwa-summary,
+body.inner-page .gwa-breakdown,
+body.inner-page .grade-card,
+body.inner-page .semester-card,
+body.inner-page .period-card,
+body.inner-page .empty-subjects {
+    color: #4D2930;
+    background: #FFFFFF !important;
+
+    border: 1px solid #EAD4D4;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(81, 21, 27, 0.045);
+}
+
+/* SELECTION CARDS */
+body.inner-page .grade-card:hover,
+body.inner-page .semester-card:hover,
+body.inner-page .period-card:hover {
+    background: #FFF9F5 !important;
+    border-color: #C5A46D;
+}
+
+/* FORM LABELS */
+body.inner-page label {
+    color: #51151B;
+}
+
+/* INPUTS */
+body.inner-page input,
+body.inner-page select,
+body.inner-page textarea {
+    color: #4D2930;
+    background: #FFFFFF;
+    border-color: #EAD4D4;
+}
+
+body.inner-page input:focus,
+body.inner-page select:focus,
+body.inner-page textarea:focus {
+    border-color: #C5A46D;
+    outline-color: #C5A46D;
+}
+
+/* TABLES */
+body.inner-page table th {
+    color: #51151B;
+    background: #F8EFE8;
+}
+
+body.inner-page table td {
+    color: #4D2930;
+}
+
+/* GOLD ACCENTS */
+body.inner-page .grade-number,
+body.inner-page .semester-number,
+body.inner-page .period-icon {
+    color: #C5A46D !important;
+}
+
+/* RESPONSIVE SIDEBAR */
+@media (max-width: 700px) {
+    body.inner-page header {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+
+        padding: 18px 20px;
+        gap: 15px;
+
+        border-right: none;
+        border-bottom: 3px solid #C5A46D;
+    }
+
+    body.inner-page header h2,
+    body.inner-page header h2 a {
+        text-align: left;
+    }
+
+    body.inner-page header nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    body.inner-page header nav a {
+        padding: 9px 10px;
+    }
+
+    body.inner-page main.dashboard {
+        margin-left: 0;
+        padding: 30px 20px;
+    }
+}
+
