@@ -658,3 +658,19 @@ body {
     }
 }
 
+/* Small dashboard refinements */
+
+/* Make the welcome heading more prominent */
+.dashboard-intro-band .welcome h1 {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    line-height: 1.15;
+}
+
+/* Soften the calendar stripes */
+.dashboard-calendar-band {
+    background-image: repeating-linear-gradient(
+        90deg,
+        #B65B6B 0 7px,
+        #FFF9F5 7px 14px
+    );
+}
