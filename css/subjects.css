@@ -1,0 +1,453 @@
+
+/* =========================================
+   ARALYTICS — SUBJECTS PAGE
+   Clean Burgundy and White Design
+========================================= */
+
+:root {
+    --subject-burgundy: #5A2634;
+    --subject-burgundy-dark: #48202C;
+    --subject-gold: #C6A66B;
+    --subject-white: #FFFFFF;
+    --subject-bg: #FFFFFF;
+    --subject-muted: #81777A;
+    --subject-border: #EAE4E3;
+}
+
+/* PAGE BACKGROUND */
+
+body {
+    background: var(--subject-bg) !important;
+    color: var(--subject-burgundy);
+}
+
+main.dashboard {
+    background: var(--subject-bg);
+    min-height: 100vh;
+}
+
+/* INTRODUCTION */
+
+.dashboard .welcome {
+    margin-bottom: 45px;
+}
+
+.dashboard .welcome .tagline {
+    color: var(--subject-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.dashboard .welcome h1 {
+    color: var(--subject-burgundy);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2.4rem, 4vw, 3.3rem);
+    margin: 8px 0;
+}
+
+.dashboard .welcome > p:last-child {
+    color: var(--subject-muted);
+    font-size: 15px;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+.section-heading h2,
+.add-subject-form h2,
+.gwa-summary h2,
+.gwa-breakdown h2 {
+    color: var(--subject-burgundy);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+.section-heading p,
+.add-subject-form > p {
+    color: var(--subject-muted);
+    font-size: 14px;
+}
+
+/* GRADE, SEMESTER AND PERIOD SELECTION CARDS */
+
+.grade-card,
+.semester-card,
+.period-card {
+    background: var(--subject-white) !important;
+    color: var(--subject-burgundy) !important;
+    border: 1px solid var(--subject-border) !important;
+    border-radius: 14px !important;
+    padding: 25px 20px !important;
+    box-shadow: 0 4px 15px rgba(90, 38, 52, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+                border-color 0.2s ease;
+    cursor: pointer;
+}
+
+.grade-card:hover,
+.semester-card:hover,
+.period-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--subject-gold) !important;
+    box-shadow: 0 9px 22px rgba(90, 38, 52, 0.10);
+}
+
+.grade-card h3,
+.semester-card h3,
+.period-card h3 {
+    color: var(--subject-burgundy) !important;
+    font-size: 18px;
+}
+
+.grade-card p,
+.semester-card p,
+.period-card p {
+    color: var(--subject-muted) !important;
+}
+
+.grade-number,
+.semester-number,
+.period-icon {
+    color: var(--subject-gold) !important;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+/* GENERAL BUTTONS */
+
+.dashboard button:not(.remove-button) {
+    background: var(--subject-burgundy);
+    color: #FFFFFF;
+    border: 1px solid var(--subject-burgundy);
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.dashboard button:not(.remove-button):hover {
+    background: var(--subject-burgundy-dark);
+    border-color: var(--subject-burgundy-dark);
+}
+
+/* BACK BUTTON */
+
+.back-button {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 10px 16px !important;
+    margin-bottom: 30px !important;
+    font-size: 13px;
+}
+
+/* GWA BUTTONS */
+
+.gwa-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 20px;
+    margin: 15px 0;
+    background: var(--subject-burgundy) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.gwa-button:hover {
+    background: var(--subject-burgundy-dark) !important;
+}
+
+/* SUBJECT CARDS */
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 18px;
+    margin: 25px 0 35px;
+}
+
+.subject-card {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid var(--subject-border);
+    border-radius: 13px;
+    padding: 24px 20px;
+    box-shadow: 0 4px 14px rgba(90, 38, 52, 0.045);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.subject-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(90, 38, 52, 0.09);
+}
+
+.subject-card h3 {
+    color: var(--subject-burgundy);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.45rem;
+    margin: 0 25px 10px 0;
+}
+
+.subject-card > p {
+    color: var(--subject-muted);
+    font-size: 13px;
+}
+
+.subject-units {
+    color: var(--subject-burgundy) !important;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.edit-units-button {
+    margin: 8px 5px 5px 0;
+    padding: 7px 11px;
+    background: #FFFFFF !important;
+    color: var(--subject-burgundy) !important;
+    border: 1px solid var(--subject-burgundy) !important;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.edit-units-button:hover {
+    background: #F7F0F1 !important;
+}
+
+.remove-button {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    background: transparent !important;
+    color: #A08D91 !important;
+    border: none !important;
+    font-size: 21px;
+    padding: 2px 6px;
+    cursor: pointer;
+}
+
+.remove-button:hover {
+    color: var(--subject-burgundy) !important;
+}
+
+.empty-subjects {
+    grid-column: 1 / -1;
+    padding: 30px;
+    text-align: center;
+    color: var(--subject-muted);
+    background: #FFFFFF;
+    border: 1px dashed var(--subject-border);
+    border-radius: 12px;
+}
+
+/* ADD SUBJECT FORM */
+
+.add-subject-form {
+    background: #FFFFFF;
+    padding: 28px;
+    margin: 35px 0;
+    border: 1px solid var(--subject-border);
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(90, 38, 52, 0.045);
+}
+
+.add-subject-form h2 {
+    margin-bottom: 5px;
+}
+
+.add-subject-form .input-group {
+    margin-top: 20px;
+}
+
+.add-subject-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--subject-burgundy);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.add-subject-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    color: var(--subject-burgundy);
+    border: 1px solid var(--subject-border);
+    border-radius: 8px;
+    outline: none;
+}
+
+.add-subject-form input:focus {
+    border-color: var(--subject-gold);
+    box-shadow: 0 0 0 3px rgba(198, 166, 107, 0.13);
+}
+
+.add-button {
+    margin-top: 22px;
+    padding: 12px 22px;
+}
+
+/* GWA SUMMARY */
+
+.gwa-summary,
+.gwa-breakdown {
+    background: #FFFFFF;
+    padding: 25px;
+    border: 1px solid var(--subject-border);
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(90, 38, 52, 0.045);
+    margin: 22px 0;
+}
+
+.gwa-summary h2,
+.gwa-breakdown h2 {
+    margin-bottom: 18px;
+}
+
+.gwa-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.gwa-summary-card {
+    background: #FAF8F6;
+    padding: 22px;
+    border: 1px solid #F0EAE6;
+    border-radius: 10px;
+}
+
+.gwa-summary-card p {
+    color: var(--subject-muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.gwa-summary-card h3 {
+    color: var(--subject-burgundy);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 2rem;
+    margin: 0;
+}
+
+.gwa-status {
+    color: var(--subject-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0 18px;
+}
+
+/* GWA TABLE */
+
+.gwa-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
+}
+
+.gwa-table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+}
+
+.gwa-table th,
+.gwa-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--subject-border);
+    font-size: 13px;
+}
+
+.gwa-table th {
+    color: var(--subject-burgundy);
+    background: #F8F5F3;
+    font-weight: 700;
+}
+
+.gwa-table td {
+    color: #59494D;
+}
+
+.gwa-table tfoot td {
+    color: var(--subject-burgundy);
+    font-weight: 700;
+    background: #F8F5F3;
+}
+
+.gwa-table .number-cell {
+    text-align: right;
+}
+
+/* IMPORT SUBJECTS */
+
+#importSubjectsList > div {
+    border-color: var(--subject-border) !important;
+    border-radius: 9px !important;
+}
+
+#importSubjectsList label {
+    color: var(--subject-burgundy) !important;
+}
+
+#importSubjectsList input[type="checkbox"] {
+    accent-color: var(--subject-burgundy);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    main.dashboard {
+        width: calc(100% - 32px);
+        margin: 35px auto 50px;
+    }
+
+    .dashboard .welcome {
+        margin-bottom: 30px;
+    }
+
+    .grade-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .semester-grid,
+    .period-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .gwa-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .add-subject-form,
+    .gwa-summary,
+    .gwa-breakdown {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 450px) {
+    .grade-grid,
+    .semester-grid,
+    .period-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .subject-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard .welcome h1 {
+        font-size: 2.3rem;
+    }
+}
