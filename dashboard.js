@@ -260,6 +260,8 @@ borderRadius: 8
                 getSemesterGWA(2)
             ];
 
+            console.log("Academic Progress Grades:", progressGrades);
+
             new Chart(progressCanvas, {
                 type: "line",
                 data: {
