@@ -2188,3 +2188,17 @@ body.inner-page main.dashboard {
     }
 }
 
+/* LANDING PAGE — BURGUNDY TEXT */
+body.landing-page {
+    color: #51151B;
+}
+
+body.landing-page h1,
+body.landing-page h2,
+body.landing-page h3,
+body.landing-page p,
+body.landing-page span,
+body.landing-page a {
+    color: #51151B;
+}
+
