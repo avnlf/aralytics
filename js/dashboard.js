@@ -1,543 +1,347 @@
 
 // ==========================================
 // ARALYTICS DASHBOARD CHARTS
+// SUPABASE VERSION
 // ==========================================
 
+async function initializeDashboardCharts() {
+    const db = window.aralyticsDB;
 
-// ==========================================
-// FUNCTION: GET SUBJECT GRADE
-// ==========================================
-
-function getChartSubjectGrade(grade, semester, period, index) {
-
-    // CHECK MANUAL GRADE FIRST
-
-    const manualKey =
-        "aralyticsManualGrade_G" + grade +
-        "_S" + semester +
-        "_" + period +
-        "_Subject" + index;
-
-    const manualGrade = localStorage.getItem(manualKey);
-
-    if (manualGrade !== null) {
-        const value = Number(manualGrade);
-
-        return Number.isFinite(value) && value >= 0 && value <= 100
-            ? value
-            : null;
+    if (!db) {
+        console.error("Aralytics database is not loaded.");
+        return;
     }
 
-    // OTHERWISE, CALCULATE FROM ASSESSMENTS
-
-    const componentKey =
-        "aralyticsComponents_G" + grade +
-        "_S" + semester +
-        "_" + period +
-        "_Subject" + index;
-
-    const assessmentKey =
-        "aralyticsAssessments_G" + grade +
-        "_S" + semester +
-        "_" + period +
-        "_Subject" + index;
-
-    const savedComponents = localStorage.getItem(componentKey);
-    const savedAssessments = localStorage.getItem(assessmentKey);
-
-    if (!savedComponents || !savedAssessments) return null;
+    if (typeof Chart === "undefined") {
+        console.error("Chart.js is not loaded.");
+        return;
+    }
 
     try {
+        // GET CURRENT ACADEMIC CONTEXT
+        const context = db.getAcademicContext();
+        const chartGrade = Number(context.grade_level);
 
-        const components = JSON.parse(savedComponents);
-        const assessments = JSON.parse(savedAssessments);
+        // RETRIEVE SUBJECTS FROM ALL SEMESTERS AND PERIODS
+        const contexts = [];
 
-        let weightedTotal = 0;
-        let gradedWeight = 0;
+        for (const semester of [1, 2]) {
+            for (const period of ["Midterms", "Finals"]) {
+                contexts.push({
+                    grade_level: chartGrade,
+                    semester: semester,
+                    grading_period: period
+                });
+            }
+        }
 
-        components.forEach((component, componentIndex) => {
+        const subjectGroups = await Promise.all(
+            contexts.map(item => db.getSubjects(item))
+        );
 
-            const rows = assessments[componentIndex] || [];
+        const allSubjects = subjectGroups.flat();
 
-            let earnedTotal = 0;
-            let possibleTotal = 0;
+        // RETRIEVE SAVED GRADES FROM SUPABASE
+        const subjectIds = allSubjects.map(subject => subject.id);
+        const savedGrades = await db.getSubjectGrades(subjectIds);
 
-            rows.forEach(assessment => {
+        const gradeMap = new Map();
 
-                const earned = Number(assessment.earned);
-                const possible = Number(assessment.possible);
+        savedGrades.forEach(record => {
+            gradeMap.set(record.subject_id, record);
+        });
 
-                if (
-                    assessment.earned !== "" &&
-                    assessment.possible !== "" &&
-                    Number.isFinite(earned) &&
-                    Number.isFinite(possible) &&
-                    possible > 0 &&
-                    earned >= 0 &&
-                    earned <= possible
-                ) {
-                    earnedTotal += earned;
-                    possibleTotal += possible;
-                }
+        console.log("Dashboard subjects:", allSubjects);
+        console.log("Dashboard saved grades:", savedGrades);
 
-            });
+        // GET THE GRADE FOR AN INDIVIDUAL SUBJECT
+        function getSubjectGrade(subject) {
+            const record = gradeMap.get(subject.id);
 
-            const weight = Number(component.weight);
+            if (!record) return null;
+
+            const savedGrade =
+                record.manual_grade !== null &&
+                record.manual_grade !== undefined
+                    ? record.manual_grade
+                    : record.calculated_grade;
 
             if (
-                possibleTotal > 0 &&
-                Number.isFinite(weight) &&
-                weight > 0
+                savedGrade === null ||
+                savedGrade === undefined ||
+                savedGrade === ""
             ) {
-
-                const average =
-                    (earnedTotal / possibleTotal) * 100;
-
-                weightedTotal += average * weight;
-                gradedWeight += weight;
-
+                return null;
             }
 
-        });
+            const value = Number(savedGrade);
 
-        return gradedWeight > 0
-            ? weightedTotal / gradedWeight
-            : null;
-
-    } catch (error) {
-
-        console.error("Error calculating subject grade:", error);
-        return null;
-
-    }
-
-}
-
-
-// ==========================================
-// FUNCTION: GET SUBJECT UNITS
-// ==========================================
-
-function getChartSubjectUnits(grade, semester, subject) {
-
-    const unitsKey =
-        "aralyticsSubjectUnits_G" + grade +
-        "_S" + semester +
-        "_" + encodeURIComponent(
-            subject.name.trim().toLowerCase()
-        );
-
-    const savedUnits = localStorage.getItem(unitsKey);
-
-    const units = Number(
-        savedUnits !== null ? savedUnits : subject.units
-    );
-
-    return Number.isFinite(units) && units > 0
-        ? units
-        : null;
-
-}
-
-
-// ==========================================
-// FUNCTION: CALCULATE PERIOD GWA
-// ==========================================
-
-function getChartPeriodGWA(grade, semester, period) {
-
-    const storageKey =
-        "aralyticsSubjects_G" + grade +
-        "_S" + semester +
-        "_" + period;
-
-    const subjects = JSON.parse(
-        localStorage.getItem(storageKey) || "[]"
-    );
-
-    let weightedTotal = 0;
-    let totalUnits = 0;
-
-    subjects.forEach((subject, index) => {
-
-        const subjectGrade = getChartSubjectGrade(
-            grade,
-            semester,
-            period,
-            index
-        );
-
-        if (subjectGrade === null) return;
-
-        const units = getChartSubjectUnits(
-            grade,
-            semester,
-            subject
-        );
-
-        if (units === null) return;
-
-        weightedTotal += subjectGrade * units;
-        totalUnits += units;
-
-    });
-
-    return totalUnits > 0
-        ? weightedTotal / totalUnits
-        : null;
-
-}
-
-
-// ==========================================
-// FUNCTION: CALCULATE SEMESTER GWA
-// ==========================================
-
-function getChartSemesterGWA(grade, semester) {
-
-    const midtermKey =
-        "aralyticsSubjects_G" + grade +
-        "_S" + semester + "_Midterms";
-
-    const finalsKey =
-        "aralyticsSubjects_G" + grade +
-        "_S" + semester + "_Finals";
-
-    const midtermSubjects = JSON.parse(
-        localStorage.getItem(midtermKey) || "[]"
-    );
-
-    const finalsSubjects = JSON.parse(
-        localStorage.getItem(finalsKey) || "[]"
-    );
-
-    // SET SEMESTER WEIGHTS
-
-    const midtermWeight =
-        Number(grade) >= 7 && Number(grade) <= 10
-            ? 1 / 3
-            : 0.5;
-
-    const finalsWeight =
-        Number(grade) >= 7 && Number(grade) <= 10
-            ? 2 / 3
-            : 0.5;
-
-    let weightedTotal = 0;
-    let totalUnits = 0;
-
-    // MATCH SUBJECTS BY NAME
-
-    midtermSubjects.forEach((midtermSubject, midtermIndex) => {
-
-        const matchingFinalsIndex = finalsSubjects.findIndex(
-            subject =>
-                subject.name.trim().toLowerCase() ===
-                midtermSubject.name.trim().toLowerCase()
-        );
-
-        // SUBJECT MUST EXIST IN BOTH PERIODS
-
-        if (matchingFinalsIndex === -1) return;
-
-        const midtermGrade = getChartSubjectGrade(
-            grade,
-            semester,
-            "Midterms",
-            midtermIndex
-        );
-
-        const finalsGrade = getChartSubjectGrade(
-            grade,
-            semester,
-            "Finals",
-            matchingFinalsIndex
-        );
-
-        // BOTH PERIODS MUST HAVE GRADES
-
-        if (
-            midtermGrade === null ||
-            finalsGrade === null
-        ) {
-            return;
+            return Number.isFinite(value) && value >= 0 && value <= 100
+                ? value
+                : null;
         }
 
-        const semesterGrade =
-            midtermGrade * midtermWeight +
-            finalsGrade * finalsWeight;
-
-        const units = getChartSubjectUnits(
-            grade,
-            semester,
-            midtermSubject
-        );
-
-        if (units === null) return;
-
-        weightedTotal += semesterGrade * units;
-        totalUnits += units;
-
-    });
-
-    return totalUnits > 0
-        ? weightedTotal / totalUnits
-        : null;
-
-}
-
-
-// ==========================================
-// BAR GRAPH: ACADEMIC PERFORMANCE
-// ==========================================
-
-const chartGrade = localStorage.getItem("aralyticsCurrentGrade");
-const chartSemester = localStorage.getItem("aralyticsCurrentSemester");
-const chartPeriod = localStorage.getItem("aralyticsCurrentPeriod");
-
-const performanceCanvas = document.getElementById("performanceChart");
-
-if (performanceCanvas) {
-
-    const chartLabels = [];
-    const chartGrades = [];
-
-    if (chartGrade && chartSemester && chartPeriod) {
-
-        const storageKey =
-            "aralyticsSubjects_G" + chartGrade +
-            "_S" + chartSemester +
-            "_" + chartPeriod;
-
-        const subjects = JSON.parse(
-            localStorage.getItem(storageKey) || "[]"
-        );
-
-        subjects.forEach((subject, index) => {
-
-            const subjectGrade = getChartSubjectGrade(
-                chartGrade,
-                chartSemester,
-                chartPeriod,
-                index
+        // CALCULATE PERIOD GWA
+        function getPeriodGWA(semester, period) {
+            const subjects = allSubjects.filter(subject =>
+                Number(subject.semester) === Number(semester) &&
+                subject.grading_period === period
             );
 
-            if (subjectGrade !== null) {
-                chartLabels.push(subject.name);
-                chartGrades.push(Number(subjectGrade.toFixed(2)));
-            }
+            let weightedTotal = 0;
+            let totalUnits = 0;
 
-        });
+            subjects.forEach(subject => {
+                const grade = getSubjectGrade(subject);
+                const units = Number(subject.units);
 
-    }
-
-    new Chart(performanceCanvas, {
-
-        type: "bar",
-
-        data: {
-
-            labels: chartLabels,
-
-            datasets: [{
-
-                label: "Subject Grades",
-
-                data: chartGrades,
-
-                backgroundColor: [
-                    "#78977B",
-                    "#A8C9C0",
-                    "#559B91",
-                    "#D9C49A",
-                    "#D9A45B",
-                    "#C87575"
-                ],
-
-                borderRadius: 8
-
-            }]
-
-        },
-
-        options: {
-
-            responsive: true,
-            maintainAspectRatio: false,
-
-            scales: {
-
-                y: {
-                    beginAtZero: true,
-                    max: 100,
-
-                    ticks: {
-                        stepSize: 10
-                    }
-
+                if (
+                    grade === null ||
+                    !Number.isFinite(units) ||
+                    units <= 0
+                ) {
+                    return;
                 }
 
-            },
+                weightedTotal += grade * units;
+                totalUnits += units;
+            });
 
-            plugins: {
+            return totalUnits > 0
+                ? weightedTotal / totalUnits
+                : null;
+        }
 
-                legend: {
-                    display: false
+        // CALCULATE SEMESTER GWA
+        function getSemesterGWA(semester) {
+            const midtermSubjects = allSubjects.filter(subject =>
+                Number(subject.semester) === Number(semester) &&
+                subject.grading_period === "Midterms"
+            );
+
+            const finalsSubjects = allSubjects.filter(subject =>
+                Number(subject.semester) === Number(semester) &&
+                subject.grading_period === "Finals"
+            );
+
+            const midtermWeight = chartGrade <= 10 ? 1 / 3 : 0.5;
+            const finalsWeight = chartGrade <= 10 ? 2 / 3 : 0.5;
+
+            let weightedTotal = 0;
+            let totalUnits = 0;
+
+            midtermSubjects.forEach(midtermSubject => {
+                const matchingFinalsSubject = finalsSubjects.find(subject =>
+                    subject.subject_name.trim().toLowerCase() ===
+                    midtermSubject.subject_name.trim().toLowerCase()
+                );
+
+                if (!matchingFinalsSubject) return;
+
+                const midtermGrade = getSubjectGrade(midtermSubject);
+                const finalsGrade = getSubjectGrade(matchingFinalsSubject);
+
+                if (
+                    midtermGrade === null ||
+                    finalsGrade === null
+                ) {
+                    return;
+                }
+
+                const units = Number(midtermSubject.units);
+
+                if (!Number.isFinite(units) || units <= 0) return;
+
+                const semesterGrade =
+                    midtermGrade * midtermWeight +
+                    finalsGrade * finalsWeight;
+
+                weightedTotal += semesterGrade * units;
+                totalUnits += units;
+            });
+
+            return totalUnits > 0
+                ? weightedTotal / totalUnits
+                : null;
+        }
+
+        // ==========================================
+        // BAR GRAPH: ACADEMIC PERFORMANCE
+        // ==========================================
+
+        const performanceCanvas =
+            document.getElementById("performanceChart");
+
+        if (performanceCanvas) {
+            const currentSubjects = allSubjects.filter(subject =>
+                Number(subject.semester) === Number(context.semester) &&
+                subject.grading_period === context.grading_period
+            );
+
+            const chartLabels = [];
+            const chartGrades = [];
+
+            currentSubjects.forEach(subject => {
+                const grade = getSubjectGrade(subject);
+
+                if (grade !== null) {
+                    chartLabels.push(subject.subject_name);
+                    chartGrades.push(Number(grade.toFixed(2)));
+                }
+            });
+
+            new Chart(performanceCanvas, {
+                type: "bar",
+
+                data: {
+                    labels: chartLabels,
+
+                    datasets: [{
+                        label: "Subject Grades",
+                        data: chartGrades,
+
+                        backgroundColor: [
+                            "#51151B",
+                            "#DFA2B2",
+                            "#A66D91",
+                            "#C5A46D",
+                            "#B77B8A",
+                            "#8E829C"
+                        ],
+
+                        borderRadius: 8
+                    }]
                 },
 
-                tooltip: {
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
 
-                    callbacks: {
-
-                        label: function(context) {
-                            return "Grade: " +
-                                context.parsed.y.toFixed(2);
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 0,
+                            max: 100,
+                            ticks: {
+                                stepSize: 10
+                            }
                         }
+                    },
 
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+
+                        tooltip: {
+                            callbacks: {
+                                label: function(chartContext) {
+                                    return "Grade: " +
+                                        chartContext.parsed.y.toFixed(2);
+                                }
+                            }
+                        }
                     }
-
                 }
-
-            }
-
+            });
         }
 
-    });
+        // ==========================================
+        // LINE GRAPH: ACADEMIC PROGRESS
+        // ==========================================
 
-}
+        const progressCanvas =
+            document.getElementById("progressChart");
 
+        if (progressCanvas) {
+            const progressLabels = [
+                "S1 Midterms",
+                "S1 Finals",
+                "S1 Semester",
+                "S2 Midterms",
+                "S2 Finals",
+                "S2 Semester"
+            ];
 
-// ==========================================
-// LINE GRAPH: ACADEMIC PROGRESS
-// ==========================================
+            const progressGrades = [
+                getPeriodGWA(1, "Midterms"),
+                getPeriodGWA(1, "Finals"),
+                getSemesterGWA(1),
+                getPeriodGWA(2, "Midterms"),
+                getPeriodGWA(2, "Finals"),
+                getSemesterGWA(2)
+            ];
 
-const progressCanvas = document.getElementById("progressChart");
+            console.log(
+                "Academic Progress Grades:",
+                progressGrades
+            );
 
-if (progressCanvas) {
+            new Chart(progressCanvas, {
+                type: "line",
 
-    const progressLabels = [
-        "S1 Midterms",
-        "S1 Finals",
-        "S1 Semester",
-        "S2 Midterms",
-        "S2 Finals",
-        "S2 Semester"
-    ];
+                data: {
+                    labels: progressLabels,
 
-    const progressGrades = [];
+                    datasets: [{
+                        label: "Academic Average",
+                        data: progressGrades,
 
-    if (chartGrade) {
+                        borderColor: "#70232D",
+                        backgroundColor: "rgba(223, 162, 178, 0.20)",
 
-        // SEMESTER 1
+                        fill: true,
+                        tension: 0.3,
 
-        progressGrades.push(
-            getChartPeriodGWA(chartGrade, 1, "Midterms")
+                        pointRadius: 5,
+                        pointHoverRadius: 8,
+
+                        spanGaps: false
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 0,
+                            max: 100,
+
+                            ticks: {
+                                stepSize: 10
+                            }
+                        }
+                    },
+
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(chartContext) {
+                                    const value = chartContext.parsed.y;
+
+                                    return value !== null
+                                        ? "GWA: " + value.toFixed(2)
+                                        : "No grades recorded";
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+    } catch (error) {
+        console.error(
+            "Dashboard chart loading error:",
+            error
         );
-
-        progressGrades.push(
-            getChartPeriodGWA(chartGrade, 1, "Finals")
-        );
-
-        progressGrades.push(
-            getChartSemesterGWA(chartGrade, 1)
-        );
-
-        // SEMESTER 2
-
-        progressGrades.push(
-            getChartPeriodGWA(chartGrade, 2, "Midterms")
-        );
-
-        progressGrades.push(
-            getChartPeriodGWA(chartGrade, 2, "Finals")
-        );
-
-        progressGrades.push(
-            getChartSemesterGWA(chartGrade, 2)
-        );
-
-    } else {
-
-        progressGrades.push(null, null, null, null, null, null);
-
     }
-
-    console.log("Academic Progress Grades:", progressGrades);
-console.log("Academic Progress Subjects:", allSubjects);
-    new Chart(progressCanvas, {
-
-        type: "line",
-
-        data: {
-
-            labels: progressLabels,
-
-            datasets: [{
-
-                label: "Academic Average",
-
-                data: progressGrades,
-
-                borderColor: "#78977B",
-                backgroundColor: "rgba(120, 151, 123, 0.15)",
-
-                fill: true,
-                tension: 0.3,
-
-                pointRadius: 5,
-                pointHoverRadius: 8,
-
-                spanGaps: false
-
-            }]
-
-        },
-
-        options: {
-
-            responsive: true,
-            maintainAspectRatio: false,
-
-            scales: {
-
-                y: {
-
-                    beginAtZero: false,
-                    min: 0,
-                    max: 100,
-
-                    ticks: {
-                        stepSize: 10
-                    }
-
-                }
-
-            },
-
-            plugins: {
-
-                tooltip: {
-
-                    callbacks: {
-
-                        label: function(context) {
-
-                            const value = context.parsed.y;
-
-                            return value !== null
-                                ? "GWA: " + value.toFixed(2)
-                                : "No grades recorded";
-
-                        }
-
-                    }
-
-                }
-
-            }
-
-        }
-
-    });
-
 }
+
+// INITIALIZE DASHBOARD CHARTS
+document.addEventListener("DOMContentLoaded", () => {
+    initializeDashboardCharts();
+});
