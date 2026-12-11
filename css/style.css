@@ -1264,6 +1264,7 @@ body > header nav a:hover {
     }
 }
 
+
 /* Phones */
 @media (max-width: 520px) {
     main.dashboard {
@@ -1279,13 +1280,13 @@ body > header nav a:hover {
     .dashboard .welcome {
         margin-bottom: 40px;
     }
+}
 
-   
 /* ==========================================
    ARALYTICS — SIGNATURE STRIPED BACKGROUND
 ========================================== */
 
-/* Burgundy and ivory stripes behind the page */
+/* Burgundy and ivory stripes behind the entire site */
 html,
 body {
     min-height: 100%;
@@ -1314,7 +1315,7 @@ body > main.dashboard {
     box-shadow: 0 0 24px rgba(50, 10, 18, 0.16);
 }
 
-/* Preserve the clean appearance of cards */
+/* Clean card backgrounds */
 body > main.dashboard .dashboard-card,
 body > main.dashboard .calendar-card,
 body > main.dashboard .stat-card {
@@ -1328,5 +1329,3 @@ body > main.dashboard .stat-card {
         padding: 24px 14px !important;
     }
 }
-
-   
