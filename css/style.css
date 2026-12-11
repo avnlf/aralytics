@@ -67,15 +67,20 @@ body {
     line-height: 1.55;
 
     background-color: var(--burgundy);
-
-    /* YOUR ACTUAL UPLOADED IMAGE */
-    background-image: url("../assets/Untitled%20design%20(3).png");
-    background-position: center top;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
 }
 
+/* LANDING PAGE — BURGUNDY BACKGROUND */
+body.landing-page {
+    background: linear-gradient(
+        135deg,
+        #3D0D13 0%,
+        #51151B 50%,
+        #70232D 100%
+    ) !important;
+
+    background-image: none !important;
+    background-attachment: scroll;
+}
 h1,
 h2,
 h3,
