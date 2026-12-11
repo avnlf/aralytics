@@ -1281,3 +1281,44 @@ body > header nav a:hover {
     }
 }
 
+
+/* ==========================================
+   ARALYTICS — SIGNATURE STRIPED BACKGROUND
+========================================== */
+
+body {
+    background-color: #8F1428;
+    background-image: repeating-linear-gradient(
+        90deg,
+        #8F1428 0px,
+        #8F1428 7px,
+        #FFF9F5 7px,
+        #FFF9F5 14px
+    );
+    background-attachment: fixed;
+}
+
+/* Main dashboard content */
+.dashboard {
+    width: calc(100% - 28px);
+    max-width: 1500px;
+    margin: 0 auto;
+    background: #FFF9F5;
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(50, 10, 18, 0.12);
+}
+
+/* Keep content cards clean */
+.dashboard-card,
+.calendar-card,
+.stat-card {
+    background-color: #FFFCFA;
+}
+
+/* Mobile spacing */
+@media (max-width: 600px) {
+    .dashboard {
+        width: calc(100% - 14px);
+    }
+}
+
