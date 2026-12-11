@@ -197,7 +197,7 @@ async function initializeDashboardCharts() {
                     datasets: [{
                         label: "Subject Grades",
                         data: chartGrades,
-                     backgroundColor: [
+                  backgroundColor: [
     "#51151B",
     "#DFA2B2",
     "#A66D91",
@@ -205,6 +205,7 @@ async function initializeDashboardCharts() {
     "#B77B8A",
     "#8E829C"
 ],
+borderRadius: 8
                         ],
                         borderRadius: 8
                     }]
