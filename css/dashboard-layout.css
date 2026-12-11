@@ -1,7 +1,6 @@
 
 /* =========================================================
    ARALYTICS — DASHBOARD EDITORIAL SIDEBAR
-   Dashboard-specific layout and visual styling
 ========================================================= */
 
 :root {
@@ -18,39 +17,14 @@
 
 /* =========================================================
    PAGE BACKGROUND
-   Recreated with CSS gradients — no image required
 ========================================================= */
 
+html,
 body {
     min-height: 100vh;
-    background-color: var(--burgundy);
-
-    background-image:
-        linear-gradient(
-            to bottom,
-            transparent 0%,
-            transparent 8.6%,
-            var(--ivory) 8.6%,
-            var(--ivory) 12.5%,
-            var(--burgundy-dark) 12.5%,
-            var(--burgundy-dark) 47.1%,
-            transparent 47.1%,
-            transparent 69.9%,
-            var(--ivory) 69.9%,
-            var(--ivory) 90.4%,
-            var(--burgundy-dark) 90.4%,
-            var(--burgundy-dark) 100%
-        ),
-        repeating-linear-gradient(
-            90deg,
-            #94172C 0px,
-            #94172C 5px,
-            #FFF9F5 5px,
-            #FFF9F5 10px
-        );
-
-    background-size: 100% 100%;
-    background-attachment: fixed;
+    background-color: var(--ivory);
+    background-image: none;
+    background-attachment: scroll !important;
 }
 
 /* =========================================================
@@ -71,28 +45,21 @@ body {
 .dashboard-sidebar {
     position: sticky;
     top: 0;
-
     width: 250px;
     height: 100vh;
     min-height: 600px;
-
     display: flex;
     flex-direction: column;
-
     padding: 35px 22px 25px;
-
     background: var(--burgundy-dark);
     border-right: 2px solid var(--gold);
-
     box-shadow: 5px 0 25px rgba(35, 7, 12, 0.16);
-
     z-index: 100;
 }
 
 .sidebar-brand {
     display: block;
     margin: 0 0 55px 8px;
-
     color: var(--ivory);
     font-family: 'Pinyon Script', cursive;
     font-size: 43px;
@@ -105,7 +72,6 @@ body {
 
 .sidebar-label {
     margin: 0 0 15px 12px;
-
     color: var(--gold-light);
     font-family: 'Montserrat', sans-serif;
     font-size: 9px;
@@ -124,22 +90,17 @@ body {
     display: flex;
     align-items: center;
     gap: 13px;
-
     width: 100%;
     padding: 14px 15px;
-
     color: var(--ivory);
     background: transparent;
-
     border: 1px solid transparent;
     border-radius: 5px;
-
     font-family: 'Montserrat', sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.7px;
     text-transform: uppercase;
-
     transition: all 0.2s ease;
 }
 
@@ -170,10 +131,8 @@ body {
     display: inline-flex;
     justify-content: center;
     align-items: center;
-
     width: 23px;
     height: 23px;
-
     font-size: 19px;
     line-height: 1;
 }
@@ -181,14 +140,12 @@ body {
 .sidebar-bottom {
     margin-top: auto;
     padding: 22px 12px 8px;
-
     border-top: 1px solid rgba(197, 164, 109, 0.4);
 }
 
 .sidebar-decoration {
     display: block;
     margin-bottom: 10px;
-
     color: var(--gold);
     font-size: 23px;
 }
@@ -208,64 +165,209 @@ body {
 .dashboard-shell > .dashboard {
     width: 100%;
     max-width: none;
-
     min-width: 0;
     margin: 0;
-    padding: 45px clamp(24px, 4vw, 65px) 75px;
+    padding: 0;
+    background: var(--ivory);
 }
 
 /* =========================================================
-   DASHBOARD WELCOME PANEL
+   SHARED PANEL SPACING
 ========================================================= */
 
-.dashboard .welcome {
+.dashboard-intro-band,
+.dashboard-calendar-band,
+.dashboard-performance-band,
+.dashboard-lower-band {
+    width: 100%;
+    padding: 45px clamp(24px, 4vw, 65px);
+}
+
+/* =========================================================
+   1. ACADEMIC OVERVIEW + STATISTICS
+========================================================= */
+
+.dashboard-intro-band {
     background: var(--burgundy);
-    border: 1px solid var(--gold);
-    border-radius: 6px;
+    position: relative;
 }
 
-.dashboard .welcome h1 {
+.dashboard-intro-band .welcome {
+    margin: 0 0 28px;
+    padding: 10px 0 20px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.dashboard-intro-band .welcome::after {
+    color: rgba(235, 203, 169, 0.15);
+}
+
+.dashboard-intro-band .welcome h1 {
     color: var(--ivory);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    line-height: 1.15;
 }
 
-.dashboard .welcome .tagline {
+.dashboard-intro-band .welcome p:not(.tagline) {
+    color: #F0DADD;
+}
+
+.dashboard-intro-band .welcome .tagline {
     color: var(--gold-light);
 }
 
+.dashboard-intro-band .stats {
+    margin-bottom: 0;
+}
+
+.dashboard-intro-band .stat-card {
+    color: var(--burgundy);
+    background: var(--ivory);
+    border: 1px solid var(--gold);
+    border-top: 4px solid var(--gold);
+    box-shadow: 0 5px 18px rgba(35, 7, 12, 0.15);
+}
+
+.dashboard-intro-band .stat-card p,
+.dashboard-intro-band .stat-card span {
+    color: var(--muted);
+}
+
+.dashboard-intro-band .stat-card h2 {
+    color: var(--burgundy);
+}
+
 /* =========================================================
-   DASHBOARD CARDS
+   2. ACADEMIC CALENDAR
+   Soft faded butter-yellow and ivory stripes
 ========================================================= */
 
-.dashboard .stat-card,
-.dashboard .dashboard-card,
-.dashboard .calendar-card {
-    background: rgba(255, 249, 245, 0.98);
-    border: 1px solid #EAD4D4;
-    border-radius: 6px;
+.dashboard-calendar-band {
+    background-color: var(--ivory);
+
+    background-image: repeating-linear-gradient(
+        90deg,
+        #D8C28E 0px,
+        #D8C28E 7px,
+        #FFF9F5 7px,
+        #FFF9F5 14px
+    );
+
+    padding-top: 45px;
+    padding-bottom: 45px;
 }
 
-.dashboard .stat-card {
-    border-top: 3px solid var(--gold);
+.dashboard-calendar-band .calendar-section {
+    margin: 0;
+    padding: 30px;
+    background: var(--burgundy);
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    box-shadow: 0 8px 25px rgba(35, 7, 12, 0.2);
 }
 
-.dashboard .stat-card h2 {
+.dashboard-calendar-band .calendar-heading h2,
+.dashboard-calendar-band .calendar-heading p:not(.tagline) {
+    color: var(--ivory);
+}
+
+.dashboard-calendar-band .calendar-heading .tagline {
+    color: var(--gold-light);
+}
+
+.dashboard-calendar-band .calendar-card {
+    color: var(--burgundy);
+    background: var(--ivory);
+    border: 1px solid var(--gold);
+}
+
+.dashboard-calendar-band .calendar-card h3 {
     color: var(--burgundy);
 }
 
-.dashboard .dashboard-card h2 {
-    color: var(--burgundy);
-    border-bottom-color: var(--gold);
+.dashboard-calendar-band .calendar-events-card p {
+    color: var(--muted);
 }
 
-.dashboard .subject-item strong,
-.dashboard .subject-item > div:first-child span {
+.dashboard-calendar-band .calendar-add-button {
     color: var(--burgundy);
+    background: var(--ivory);
+    border: 1px solid var(--gold);
+}
+
+.dashboard-calendar-band .calendar-add-button:hover {
+    color: var(--burgundy);
+    background: var(--cream);
+}
+
+.dashboard-calendar-band .calendar-legend span {
+    color: var(--muted);
+}
+
+/* =========================================================
+   3. ACADEMIC PERFORMANCE + SUBJECT OVERVIEW
+========================================================= */
+
+.dashboard-performance-band {
+    background: var(--burgundy);
+}
+
+.dashboard-performance-band .dashboard-content {
+    margin-bottom: 0;
+}
+
+.dashboard-performance-band .dashboard-card {
+    color: var(--burgundy);
+    background: var(--ivory);
+    border: 1px solid var(--gold);
+    box-shadow: 0 6px 20px rgba(35, 7, 12, 0.14);
+}
+
+.dashboard-performance-band .dashboard-card h2 {
+    color: var(--burgundy);
+}
+
+.dashboard-performance-band .dashboard-card p {
+    color: var(--muted);
+}
+
+/* =========================================================
+   4. ACADEMIC PROGRESS + ATTENTION
+========================================================= */
+
+.dashboard-lower-band {
+    background: var(--ivory);
+    padding-top: 45px;
+    padding-bottom: 65px;
+}
+
+.dashboard-lower-band .dashboard-card {
+    color: var(--burgundy);
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px rgba(81, 21, 27, 0.06);
+}
+
+.dashboard-lower-band .dashboard-card h2 {
+    color: var(--burgundy);
+}
+
+.dashboard-lower-band .dashboard-card p {
+    color: var(--muted);
+}
+
+.dashboard-lower-band .progress-card {
+    margin-bottom: 28px;
+}
+
+.dashboard-lower-band .attention {
+    margin: 0;
 }
 
 /* =========================================================
    BUTTON CONTRAST
-   Burgundy surface = ivory text
-   Ivory surface = burgundy text
 ========================================================= */
 
 .dashboard .calendar-add-button {
@@ -331,11 +433,6 @@ body {
         padding-left: 17px;
         padding-right: 17px;
     }
-
-    .dashboard-shell > .dashboard {
-        padding-left: 25px;
-        padding-right: 25px;
-    }
 }
 
 @media (max-width: 700px) {
@@ -347,13 +444,10 @@ body {
     .dashboard-sidebar {
         position: relative;
         top: auto;
-
         width: 100%;
         height: auto;
         min-height: 0;
-
         padding: 17px 20px;
-
         border-right: 0;
         border-bottom: 2px solid var(--gold);
     }
@@ -393,251 +487,6 @@ body {
         display: none;
     }
 
-    .dashboard-shell > .dashboard {
-        padding: 28px 18px 55px;
-    }
-}
-
-@media (max-width: 420px) {
-    .sidebar-nav {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-    }
-
-    .sidebar-nav a {
-        flex-direction: column;
-        gap: 4px;
-        text-align: center;
-        font-size: 8px;
-    }
-}
-
-
-/* =========================================================
-   ARALYTICS — ALTERNATING EDITORIAL BACKGROUND PANELS
-========================================================= */
-
-/* Background should move naturally with the page */
-
-html,
-body {
-    background-attachment: scroll !important;
-}
-
-body {
-    background-color: var(--ivory);
-    background-image: none;
-}
-
-/* Remove the old padding so the panels reach the edges */
-
-.dashboard-shell > .dashboard {
-    padding: 0;
-    background: var(--ivory);
-}
-
-/* Shared panel spacing */
-
-.dashboard-intro-band,
-.dashboard-calendar-band,
-.dashboard-performance-band,
-.dashboard-lower-band {
-    width: 100%;
-    padding: 45px clamp(24px, 4vw, 65px);
-}
-
-/* =========================================================
-   1. ACADEMIC OVERVIEW + STATISTICS
-   White elements on burgundy
-========================================================= */
-
-.dashboard-intro-band {
-    background: var(--burgundy);
-}
-
-.dashboard-intro-band .welcome {
-    margin: 0 0 28px;
-    padding: 10px 0 20px;
-
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-}
-
-.dashboard-intro-band .welcome::after {
-    color: rgba(235, 203, 169, 0.15);
-}
-
-.dashboard-intro-band .welcome h1 {
-    color: var(--ivory);
-}
-
-.dashboard-intro-band .welcome p:not(.tagline) {
-    color: #F0DADD;
-}
-
-.dashboard-intro-band .welcome .tagline {
-    color: var(--gold-light);
-}
-
-.dashboard-intro-band .stats {
-    margin-bottom: 0;
-}
-
-.dashboard-intro-band .stat-card {
-    color: var(--burgundy);
-    background: var(--ivory);
-    border: 1px solid var(--gold);
-    border-top: 4px solid var(--gold);
-    box-shadow: 0 5px 18px rgba(35, 7, 12, 0.15);
-}
-
-.dashboard-intro-band .stat-card p,
-.dashboard-intro-band .stat-card span {
-    color: var(--muted);
-}
-
-.dashboard-intro-band .stat-card h2 {
-    color: var(--burgundy);
-}
-
-/* =========================================================
-   2. ACADEMIC CALENDAR
-   Burgundy panel over the striped background
-========================================================= */
-
-.dashboard-calendar-band {
-    background-color: var(--ivory);
-
-    background-image:
-        repeating-linear-gradient(
-            90deg,
-            #94172C 0px,
-            #94172C 7px,
-            #FFF9F5 7px,
-            #FFF9F5 14px
-        );
-
-    padding-top: 45px;
-    padding-bottom: 45px;
-}
-
-.dashboard-calendar-band .calendar-section {
-    margin: 0;
-    padding: 30px;
-
-    background: var(--burgundy);
-    border: 1px solid var(--gold);
-    border-radius: 7px;
-
-    box-shadow: 0 8px 25px rgba(35, 7, 12, 0.2);
-}
-
-.dashboard-calendar-band .calendar-heading h2,
-.dashboard-calendar-band .calendar-heading p:not(.tagline) {
-    color: var(--ivory);
-}
-
-.dashboard-calendar-band .calendar-heading .tagline {
-    color: var(--gold-light);
-}
-
-.dashboard-calendar-band .calendar-card {
-    color: var(--burgundy);
-    background: var(--ivory);
-    border: 1px solid var(--gold);
-}
-
-.dashboard-calendar-band .calendar-card h3 {
-    color: var(--burgundy);
-}
-
-.dashboard-calendar-band .calendar-events-card p {
-    color: var(--muted);
-}
-
-.dashboard-calendar-band .calendar-add-button {
-    color: var(--burgundy);
-    background: var(--ivory);
-    border: 1px solid var(--gold);
-}
-
-.dashboard-calendar-band .calendar-add-button:hover {
-    color: var(--burgundy);
-    background: var(--cream);
-}
-
-.dashboard-calendar-band .calendar-legend span {
-    color: var(--muted);
-}
-
-/* =========================================================
-   3. ACADEMIC PERFORMANCE + SUBJECT OVERVIEW
-   White cards on burgundy
-========================================================= */
-
-.dashboard-performance-band {
-    background: var(--burgundy);
-}
-
-.dashboard-performance-band .dashboard-content {
-    margin-bottom: 0;
-}
-
-.dashboard-performance-band .dashboard-card {
-    color: var(--burgundy);
-    background: var(--ivory);
-    border: 1px solid var(--gold);
-    box-shadow: 0 6px 20px rgba(35, 7, 12, 0.14);
-}
-
-.dashboard-performance-band .dashboard-card h2 {
-    color: var(--burgundy);
-}
-
-.dashboard-performance-band .dashboard-card p {
-    color: var(--muted);
-}
-
-/* =========================================================
-   4. ACADEMIC PROGRESS + ATTENTION
-   Clean ivory background
-========================================================= */
-
-.dashboard-lower-band {
-    background: var(--ivory);
-    padding-top: 45px;
-    padding-bottom: 65px;
-}
-
-.dashboard-lower-band .dashboard-card {
-    color: var(--burgundy);
-    background: #FFFFFF;
-    border: 1px solid var(--border);
-    box-shadow: 0 4px 16px rgba(81, 21, 27, 0.06);
-}
-
-.dashboard-lower-band .dashboard-card h2 {
-    color: var(--burgundy);
-}
-
-.dashboard-lower-band .dashboard-card p {
-    color: var(--muted);
-}
-
-.dashboard-lower-band .progress-card {
-    margin-bottom: 28px;
-}
-
-.dashboard-lower-band .attention {
-    margin: 0;
-}
-
-/* =========================================================
-   MOBILE ADJUSTMENTS
-========================================================= */
-
-@media (max-width: 700px) {
     .dashboard-intro-band,
     .dashboard-calendar-band,
     .dashboard-performance-band,
@@ -658,85 +507,16 @@ body {
     }
 }
 
-/* Small dashboard refinements */
+@media (max-width: 420px) {
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
 
-/* Make the welcome heading more prominent */
-.dashboard-intro-band .welcome h1 {
-    font-size: clamp(2.5rem, 4vw, 3.5rem);
-    line-height: 1.15;
-}
-
-/* Soften the calendar stripes */
-.dashboard-calendar-band {
-    background-image: repeating-linear-gradient(
-        90deg,
-        #B65B6B 0 7px,
-        #FFF9F5 7px 14px
-    );
-}
-
-/* Soft curved white accent at the top of the dashboard */
-.dashboard-intro-band {
-    position: relative;
-    overflow: hidden;
-    border-top: 9px solid #FFF9F5;
-    border-radius: 0 0 45% 45% / 0 0 5% 5%;
-}
-
-/* Softer, faded calendar stripes */
-.dashboard-calendar-band {
-    background-image: repeating-linear-gradient(
-        90deg,
-        rgba(182, 91, 107, 0.48) 0 7px,
-        rgba(255, 249, 245, 0.9) 7px 14px
-    );
-}
-
-/* Correct the welcome section's white curved accent */
-.dashboard-intro-band {
-    border-top: none;
-    border-radius: 0;
-    overflow: hidden;
-    position: relative;
-}
-
-/* Curved ivory accent along the top edge */
-.dashboard-intro-band::before {
-    content: "";
-    display: block;
-    width: 100%;
-    height: 13px;
-    background: #FFF9F5;
-    border-radius: 0 0 50% 50% / 0 0 100% 100%;
-}
-
-/* Remove unwanted spacing around the calendar stripes */
-.dashboard-calendar-band {
-    margin-top: 0;
-    border-top: none;
-    background-image: repeating-linear-gradient(
-        90deg,
-        rgba(145, 25, 43, 0.58) 0 7px,
-        rgba(255, 249, 245, 0.92) 7px 14px
-    );
-}
-
-
-/* Remove the white curved border */
-.dashboard-intro-band::before {
-    display: none !important;
-}
-
-.dashboard-intro-band {
-    border: none !important;
-    border-radius: 0 !important;
-}
-
-/* Soft butter-yellow and ivory stripes */
-.dashboard-calendar-band {
-    background-image: repeating-linear-gradient(
-        90deg,
-        rgba(213, 184, 112, 0.48) 0 7px,
-        rgba(255, 249, 245, 0.88) 7px 14px
-    ) !important;
+    .sidebar-nav a {
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+        font-size: 8px;
+    }
 }
