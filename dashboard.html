@@ -54,6 +54,128 @@
 
         </section>
 
+        
+<!-- ACADEMIC CALENDAR -->
+<section class="calendar-section">
+    <div class="calendar-heading">
+        <div>
+            <p class="tagline">STAY ORGANIZED</p>
+            <h2>My Academic Calendar</h2>
+            <p>Keep track of deadlines, exams, and important school events.</p>
+        </div>
+        <button class="calendar-add-button" id="openEventForm">
+            + Add Event
+        </button>
+    </div>
+
+    <div class="calendar-layout">
+        <div class="calendar-card">
+            <div class="calendar-toolbar">
+                <button id="previousMonth" aria-label="Previous month">‹</button>
+                <h3 id="calendarMonthYear">Loading...</h3>
+                <button id="nextMonth" aria-label="Next month">›</button>
+            </div>
+
+            <div class="calendar-weekdays">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+            </div>
+
+            <div class="calendar-days" id="calendarDays">
+                <p>Loading calendar...</p>
+            </div>
+
+            <div class="calendar-legend">
+                <span><i class="legend-dot exam-dot"></i> Exams</span>
+                <span><i class="legend-dot quiz-dot"></i> Quizzes</span>
+                <span><i class="legend-dot assignment-dot"></i> Assignments</span>
+                <span><i class="legend-dot school-dot"></i> School events</span>
+            </div>
+        </div>
+
+        <aside class="calendar-card calendar-events-card">
+            <p class="tagline">YOUR SCHEDULE</p>
+            <h3 id="selectedDateHeading">Today's Events</h3>
+            <div id="selectedDateEvents">
+                <p>Select a date to see its events.</p>
+            </div>
+
+            <div class="calendar-divider"></div>
+
+            <h3>Coming Up</h3>
+            <div id="upcomingEvents">
+                <p>Loading upcoming events...</p>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<!-- ADD / EDIT EVENT FORM -->
+<div class="event-modal" id="eventModal" hidden>
+    <div class="event-modal-content">
+        <div class="event-modal-heading">
+            <div>
+                <p class="tagline">MAKE A NOTE</p>
+                <h2 id="eventFormTitle">Add Calendar Event</h2>
+            </div>
+            <button type="button" id="closeEventForm" class="event-close-button"
+                aria-label="Close">×</button>
+        </div>
+
+        <form id="calendarEventForm">
+            <input type="hidden" id="eventId">
+
+            <label for="eventTitle">Event title</label>
+            <input id="eventTitle" type="text" maxlength="120"
+                placeholder="e.g. Mathematics Examination" required>
+
+            <label for="eventType">Event category</label>
+            <select id="eventType" required>
+                <option value="exam">Examination</option>
+                <option value="quiz">Quiz</option>
+                <option value="assignment">Assignment</option>
+                <option value="project">Project</option>
+                <option value="school_event">School Event</option>
+                <option value="other">Other</option>
+            </select>
+
+            <label for="eventDate">Date</label>
+            <input id="eventDate" type="date" required>
+
+            <div class="event-time-fields">
+                <div>
+                    <label for="eventStartTime">Start time (optional)</label>
+                    <input id="eventStartTime" type="time">
+                </div>
+                <div>
+                    <label for="eventEndTime">End time (optional)</label>
+                    <input id="eventEndTime" type="time">
+                </div>
+            </div>
+
+            <label for="eventDescription">Description (optional)</label>
+            <textarea id="eventDescription" rows="3"
+                placeholder="Add details or reminders..."></textarea>
+
+            <p id="eventFormMessage" class="event-form-message" aria-live="polite"></p>
+
+            <div class="event-form-actions">
+                <button type="button" id="cancelEventForm" class="event-cancel-button">
+                    Cancel
+                </button>
+                <button type="submit" id="saveEventButton" class="calendar-add-button">
+                    Save Event
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
         <section class="dashboard-content">
 
             <div class="dashboard-card">
