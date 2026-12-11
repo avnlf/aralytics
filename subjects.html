@@ -216,9 +216,10 @@ main.dashboard {
 /* Center the grade cards */
 #gradeScreen .grade-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(220px, 270px));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 270px));
     justify-content: center;
     gap: 22px;
+    width: 100%;
     max-width: 900px;
     margin: 0 auto;
 }
@@ -328,8 +329,7 @@ body.inner-page .gwa-button:hover {
 
 <body class="inner-page">
 
-<header>
-   
+
 <header class="inner-sidebar">
     <h2 class="sidebar-brand">
         <a href="index.html">Aralytics</a>
