@@ -674,3 +674,20 @@ body {
         #FFF9F5 7px 14px
     );
 }
+
+/* Soft curved white accent at the top of the dashboard */
+.dashboard-intro-band {
+    position: relative;
+    overflow: hidden;
+    border-top: 9px solid #FFF9F5;
+    border-radius: 0 0 45% 45% / 0 0 5% 5%;
+}
+
+/* Softer, faded calendar stripes */
+.dashboard-calendar-band {
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(182, 91, 107, 0.48) 0 7px,
+        rgba(255, 249, 245, 0.9) 7px 14px
+    );
+}
