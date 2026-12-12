@@ -316,7 +316,7 @@
             }
 
             return {
-              id: component.id || crypto.randomUUID(),
+                id: component.id || crypto.randomUUID(),
                 user_id: user.id,
                 subject_id: subjectId,
                 component_name: name,
@@ -369,47 +369,12 @@
         return data;
     }
 
-   async function saveAssessments(componentId, assessments) {
-    const user = await getCurrentUser();
+    async function saveAssessments(componentId, assessments) {
+        const user = await getCurrentUser();
 
-    if (!user) {
-        throw new Error("You must be logged in to save assessments.");
-    }
-
-    const rows = assessments.map((assessment, index) => ({
-        id: assessment.id || crypto.randomUUID(),
-        user_id: user.id,
-        component_id: componentId,
-
-        assessment_name: assessment.assessment_name || "",
-        assessment_date: assessment.assessment_date || null,
-
-        points_earned:
-            assessment.points_earned === "" ||
-            assessment.points_earned === null ||
-            assessment.points_earned === undefined
-                ? null
-                : Number(assessment.points_earned),
-
-        points_possible:
-            assessment.points_possible === "" ||
-            assessment.points_possible === null ||
-            assessment.points_possible === undefined
-                ? null
-                : Number(assessment.points_possible),
-
-        display_order: index
-    }));
-
-    const { data, error } = await supabase
-        .from("assessments")
-        .upsert(rows, { onConflict: "id" })
-        .select();
-
-    if (error) throw error;
-
-    return data;
-}
+        if (!Array.isArray(assessments)) {
+            throw new Error("Invalid assessments.");
+        }
 
         const rows = assessments.map((assessment, index) => {
             const earned =
@@ -455,7 +420,7 @@
             }
 
             return {
-                ...(assessment.id ? { id: assessment.id } : {}),
+                id: assessment.id || crypto.randomUUID(),
                 user_id: user.id,
                 component_id: componentId,
                 assessment_name: String(
@@ -740,86 +705,73 @@
         saveGoal,
         deleteGoal,
 
-       
-    // ==========================================
-    // ACADEMIC CALENDAR
-    // ==========================================
+        // Academic calendar
+        async getEvents(startDate, endDate) {
+            const user = await getCurrentUser();
 
-    async getEvents(startDate, endDate) {
-        const user = await getCurrentUser();
+            const { data, error } = await supabase
+                .from("academic_events")
+                .select("*")
+                .eq("user_id", user.id)
+                .gte("event_date", startDate)
+                .lte("event_date", endDate)
+                .order("event_date", { ascending: true })
+                .order("start_time", { ascending: true });
 
-        if (!user) return [];
+            if (error) throw error;
 
-        const { data, error } = await supabase
-            .from("academic_events")
-            .select("*")
-            .eq("user_id", user.id)
-            .gte("event_date", startDate)
-            .lte("event_date", endDate)
-            .order("event_date", { ascending: true })
-            .order("start_time", { ascending: true });
+            return data || [];
+        },
 
-        if (error) throw error;
+        async addEvent(eventData) {
+            const user = await getCurrentUser();
 
-        return data || [];
-    },
+            const { data, error } = await supabase
+                .from("academic_events")
+                .insert({
+                    ...eventData,
+                    user_id: user.id
+                })
+                .select()
+                .single();
 
-    async addEvent(eventData) {
-        const user = await getCurrentUser();
+            if (error) throw error;
 
-        if (!user) throw new Error("Please log in first.");
+            return data;
+        },
 
-        const { data, error } = await supabase
-            .from("academic_events")
-            .insert({
-                ...eventData,
-                user_id: user.id
-            })
-            .select()
-            .single();
+        async updateEvent(eventId, eventData) {
+            const user = await getCurrentUser();
 
-        if (error) throw error;
+            const { data, error } = await supabase
+                .from("academic_events")
+                .update({
+                    ...eventData,
+                    updated_at: new Date().toISOString()
+                })
+                .eq("id", eventId)
+                .eq("user_id", user.id)
+                .select()
+                .single();
 
-        return data;
-    },
+            if (error) throw error;
 
-    async updateEvent(eventId, eventData) {
-        const user = await getCurrentUser();
+            return data;
+        },
 
-        if (!user) throw new Error("Please log in first.");
+        async deleteEvent(eventId) {
+            const user = await getCurrentUser();
 
-        const { data, error } = await supabase
-            .from("academic_events")
-            .update({
-                ...eventData,
-                updated_at: new Date().toISOString()
-            })
-            .eq("id", eventId)
-            .eq("user_id", user.id)
-            .select()
-            .single();
+            const { error } = await supabase
+                .from("academic_events")
+                .delete()
+                .eq("id", eventId)
+                .eq("user_id", user.id);
 
-        if (error) throw error;
+            if (error) throw error;
 
-        return data;
-    },
-
-    async deleteEvent(eventId) {
-        const user = await getCurrentUser();
-
-        if (!user) throw new Error("Please log in first.");
-
-        const { error } = await supabase
-            .from("academic_events")
-            .delete()
-            .eq("id", eventId)
-            .eq("user_id", user.id);
-
-        if (error) throw error;
-
-        return true;
-    },
-
+            return true;
+        }
     };
 
     console.log("Aralytics database helper loaded successfully!");
