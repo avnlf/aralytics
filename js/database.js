@@ -316,7 +316,7 @@
             }
 
             return {
-                ...(component.id ? { id: component.id } : {}),
+              id: component.id || crypto.randomUUID(),
                 user_id: user.id,
                 subject_id: subjectId,
                 component_name: name,
