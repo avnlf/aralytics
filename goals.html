@@ -486,13 +486,53 @@ let plannerData = {};
 
             if (!record) return null;
 
-            const value = record.manual_grade !== null
-                ? Number(record.manual_grade)
-                : (
-                    record.calculated_grade !== null
-                        ? Number(record.calculated_grade)
-                        : null
-                );
+          
+function getCurrentSubjectGrade(subjectId) {
+
+    const record = subjectGrades.find(
+        item => item.subject_id === subjectId
+    );
+
+    if (!record) return null;
+
+    // Prefer the calculated grade from recorded assessments.
+    // Use the manual grade only if no calculated grade exists.
+
+    const calculated = record.calculated_grade;
+
+    if (
+        calculated !== null &&
+        calculated !== undefined &&
+        calculated !== "" &&
+        Number.isFinite(Number(calculated))
+    ) {
+        const value = Number(calculated);
+
+        if (value >= 0 && value <= 100) {
+            return value;
+        }
+    }
+
+    // Fall back to the manual grade.
+
+    const manual = record.manual_grade;
+
+    if (
+        manual !== null &&
+        manual !== undefined &&
+        manual !== "" &&
+        Number.isFinite(Number(manual))
+    ) {
+        const value = Number(manual);
+
+        if (value >= 0 && value <= 100) {
+            return value;
+        }
+    }
+
+    return null;
+}
+
 
             return Number.isFinite(value) &&
                 value >= 0 &&
