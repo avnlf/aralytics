@@ -2232,3 +2232,9 @@ body.landing-page .about-section h2,
 body.landing-page .about-section p {
     color: #51151B !important;
 }
+
+/* ABOUT SECTION — WHITE TEXT */
+body.landing-page #about h2,
+body.landing-page #about p {
+    color: #FFF9F5 !important;
+}
