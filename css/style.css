@@ -2209,3 +2209,16 @@ body.landing-page header .brand-name,
 body.landing-page header h1 {
     color: #FFF9F5 !important;
 }
+
+/* ARALYTICS BRAND TEXT — GOLD */
+body.landing-page header,
+body.landing-page header * {
+    --text: #C5A46D;
+}
+
+body.landing-page header a,
+body.landing-page header span,
+body.landing-page header h1,
+body.landing-page header h2 {
+    color: #C5A46D !important;
+}
