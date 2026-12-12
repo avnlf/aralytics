@@ -197,6 +197,132 @@
                 width: 100%;
             }
         }
+        
+/* =========================================
+   SMART TARGET PLANNER
+========================================= */
+
+.smart-planner {
+    margin-top: 18px;
+    padding: 18px;
+    background: #FFF9F5;
+    border: 1px solid #E8DCCB;
+    border-radius: 12px;
+}
+
+.smart-planner-toggle {
+    width: 100%;
+    padding: 12px 16px;
+    background: #51151B;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: left;
+}
+
+.smart-planner-content {
+    display: none;
+    margin-top: 18px;
+}
+
+.smart-planner-content.open {
+    display: block;
+}
+
+.smart-planner-intro {
+    color: #7B897D;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.planner-component {
+    margin-bottom: 20px;
+}
+
+.planner-component-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: #51151B;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.planner-component-header small {
+    color: #7B897D;
+    font-weight: 400;
+}
+
+.planner-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.planner-slider {
+    flex: 1;
+    accent-color: #C5A46D;
+    cursor: pointer;
+}
+
+.planner-score {
+    min-width: 55px;
+    text-align: right;
+    color: #51151B;
+    font-weight: 700;
+}
+
+.planner-projection {
+    background: #FFFFFF;
+    border: 1px solid #E8DCCB;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 20px;
+}
+
+.planner-projection p {
+    color: #7B897D;
+    font-size: 13px;
+}
+
+.planner-projection h3 {
+    color: #51151B;
+    font-size: 28px;
+    margin: 5px 0;
+}
+
+.planner-status {
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.planner-note {
+    color: #7B897D;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.planner-suggestion {
+    color: #9A783E;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+    .smart-planner {
+        padding: 14px;
+    }
+
+    .planner-component-header {
+        flex-direction: column;
+        gap: 3px;
+    }
+}
+
     </style>
 </head>
 
