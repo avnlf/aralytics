@@ -2202,3 +2202,10 @@ body.landing-page a {
     color: #51151B;
 }
 
+/* ARALYTICS BRAND NAME */
+body.landing-page header .logo,
+body.landing-page header .logo a,
+body.landing-page header .brand-name,
+body.landing-page header h1 {
+    color: #FFF9F5 !important;
+}
