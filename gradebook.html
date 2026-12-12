@@ -882,78 +882,74 @@ body.inner-page .assessment-component .assessment-component-header p {
                         dateCell.appendChild(dateInput);
 
 
-                        // Points earned
+                      
+// Points earned
 
-                        const earnedCell = document.createElement("td");
+const earnedCell = document.createElement("td");
 
-                        const earnedInput =
-                            document.createElement("input");
+const earnedInput = document.createElement("input");
 
-                        earnedInput.type = "number";
-                        earnedInput.min = "0";
-                        earnedInput.placeholder = "0";
+earnedInput.type = "number";
+earnedInput.min = "0";
+earnedInput.placeholder = "0";
 
-                        earnedInput.value =
-                            getAssessmentEarned(assessment);
+earnedInput.value = getAssessmentEarned(assessment);
 
-                        earnedInput.onchange = async () => {
+earnedInput.onchange = async () => {
 
-                            const value = earnedInput.value;
+    const value = earnedInput.value.trim();
 
-                            if (
-                                value !== "" &&
-                                (
-                                    !Number.isFinite(Number(value)) ||
-                                    Number(value) < 0
-                                )
-                            ) {
+    if (
+        value !== "" &&
+        (!Number.isFinite(Number(value)) || Number(value) < 0)
+    ) {
+        alert("Points earned must be a valid non-negative number.");
+        earnedInput.value = getAssessmentEarned(assessment);
+        return;
+    }
 
-                                alert(
-                                    "Points earned must be a valid non-negative number."
-                                );
+    const possible = getAssessmentPossible(assessment);
 
-                                earnedInput.value =
-                                    getAssessmentEarned(assessment);
+    if (
+        value !== "" &&
+        possible !== "" &&
+        Number(value) > Number(possible)
+    ) {
+        alert("Points earned cannot exceed points possible.");
+        earnedInput.value = getAssessmentEarned(assessment);
+        return;
+    }
 
-                                return;
-                            }
+    // Update the existing assessment in memory first.
+    assessment.points_earned =
+        value === "" ? null : Number(value);
 
-                            const possible =
-                                getAssessmentPossible(assessment);
+    try {
 
-                            if (
-                                value !== "" &&
-                                possible !== "" &&
-                                Number(value) > Number(possible)
-                            ) {
+        const saved = await db.saveAssessments(
+            componentId,
+            assessments[componentId]
+        );
 
-                                alert(
-                                    "Points earned cannot exceed points possible."
-                                );
+        // Update IDs returned by Supabase without rebuilding
+        // the assessment list or replacing the input.
+        if (saved && saved.length) {
+            assessments[componentId] = saved.sort(
+                (a, b) => a.display_order - b.display_order
+            );
+        }
 
-                                earnedInput.value =
-                                    getAssessmentEarned(assessment);
+        await updateComponentAverages();
 
-                                return;
-                            }
+    } catch (error) {
 
-                            assessment.points_earned =
-                                value === "" ? null : Number(value);
+        console.error("Points Earned save error:", error);
+        showError(error);
 
-                            try {
+    }
+};
 
-                                await persistAssessments(componentId);
-
-                                await updateComponentAverages();
-
-                            } catch (error) {
-
-                                showError(error);
-                            }
-                        };
-
-                        earnedCell.appendChild(earnedInput);
-
+earnedCell.appendChild(earnedInput);
 
                         // Points possible
 
