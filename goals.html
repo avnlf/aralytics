@@ -468,10 +468,11 @@
 
         const db = window.aralyticsDB;
 
-        let currentContext = null;
-        let subjects = [];
-        let subjectGrades = [];
-        let savedGoals = [];
+     let currentContext = null;
+let subjects = [];
+let subjectGrades = [];
+let savedGoals = [];
+let plannerData = {};
 
         // =====================================
         // GET SUBJECT GRADE
@@ -744,6 +745,361 @@
             }
         }
 
+// =====================================
+// SMART TARGET PLANNER
+// =====================================
+
+function calculatePlannerAverage(assessments) {
+
+    let earned = 0;
+    let possible = 0;
+
+    assessments.forEach(item => {
+
+        const e = item.points_earned;
+        const p = item.points_possible;
+
+        if (
+            e !== null &&
+            e !== undefined &&
+            p !== null &&
+            p !== undefined &&
+            Number.isFinite(Number(e)) &&
+            Number.isFinite(Number(p)) &&
+            Number(p) > 0 &&
+            Number(e) >= 0 &&
+            Number(e) <= Number(p)
+        ) {
+            earned += Number(e);
+            possible += Number(p);
+        }
+    });
+
+    return possible > 0
+        ? (earned / possible) * 100
+        : null;
+}
+
+
+function buildSmartPlanner(card, subject, target) {
+
+    const data = plannerData[subject.id];
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "smart-planner";
+
+    const toggle = document.createElement("button");
+    toggle.className = "smart-planner-toggle";
+    toggle.textContent = "✧ Open Smart Target Planner";
+
+    const content = document.createElement("div");
+    content.className = "smart-planner-content";
+
+    toggle.onclick = () => {
+
+        const isOpen = content.classList.toggle("open");
+
+        toggle.textContent = isOpen
+            ? "✧ Close Smart Target Planner"
+            : "✧ Open Smart Target Planner";
+    };
+
+    if (!target || !Number.isFinite(target)) {
+
+        content.innerHTML = `
+            <p class="smart-planner-intro">
+                Save a target grade for this subject first.
+                Your planner will then calculate the scores
+                needed in each grading component.
+            </p>
+        `;
+
+        wrapper.appendChild(toggle);
+        wrapper.appendChild(content);
+        card.appendChild(wrapper);
+
+        return;
+    }
+
+    if (!data || !data.components.length) {
+
+        content.innerHTML = `
+            <p class="smart-planner-intro">
+                No grading components were found.
+                Open this subject's Gradebook and add components first.
+            </p>
+        `;
+
+        wrapper.appendChild(toggle);
+        wrapper.appendChild(content);
+        card.appendChild(wrapper);
+
+        return;
+    }
+
+    const components = data.components;
+
+    const totalWeight = components.reduce(
+        (sum, item) => sum + Number(item.weight),
+        0
+    );
+
+    if (totalWeight <= 0) {
+
+        content.innerHTML = `
+            <p class="smart-planner-intro">
+                Your grading components need positive weights
+                before a projection can be calculated.
+            </p>
+        `;
+
+        wrapper.appendChild(toggle);
+        wrapper.appendChild(content);
+        card.appendChild(wrapper);
+
+        return;
+    }
+
+    const intro = document.createElement("p");
+    intro.className = "smart-planner-intro";
+    intro.textContent =
+        "Adjust a component score. Aralytics will automatically " +
+        "calculate the suggested scores for the other components.";
+
+    content.appendChild(intro);
+
+    const componentElements = [];
+
+    // CREATE COMPONENT SLIDERS
+
+    components.forEach(component => {
+
+        const weight = Number(component.weight);
+
+        const section = document.createElement("div");
+        section.className = "planner-component";
+
+        const header = document.createElement("div");
+        header.className = "planner-component-header";
+
+        const name = document.createElement("span");
+        name.textContent = component.component_name;
+
+        const weightLabel = document.createElement("small");
+        weightLabel.textContent = weight + "% weight";
+
+        header.appendChild(name);
+        header.appendChild(weightLabel);
+
+        const sliderRow = document.createElement("div");
+        sliderRow.className = "planner-slider-row";
+
+        const slider = document.createElement("input");
+        slider.type = "range";
+        slider.min = "0";
+        slider.max = "100";
+        slider.step = "0.5";
+        slider.value = target;
+        slider.className = "planner-slider";
+
+        const score = document.createElement("span");
+        score.className = "planner-score";
+        score.textContent = Number(target).toFixed(1) + "%";
+
+        const suggestion = document.createElement("p");
+        suggestion.className = "planner-suggestion";
+        suggestion.textContent = "Initial target";
+
+        sliderRow.appendChild(slider);
+        sliderRow.appendChild(score);
+
+        section.appendChild(header);
+        section.appendChild(sliderRow);
+        section.appendChild(suggestion);
+
+        content.appendChild(section);
+
+        componentElements.push({
+            component,
+            slider,
+            score,
+            suggestion
+        });
+    });
+
+    // PROJECTION SUMMARY
+
+    const projection = document.createElement("div");
+    projection.className = "planner-projection";
+
+    const projectionLabel = document.createElement("p");
+    projectionLabel.textContent = "Projected Subject Grade";
+
+    const projectionValue = document.createElement("h3");
+    projectionValue.textContent = "—";
+
+    const status = document.createElement("p");
+    status.className = "planner-status";
+
+    projection.appendChild(projectionLabel);
+    projection.appendChild(projectionValue);
+    projection.appendChild(status);
+
+    content.appendChild(projection);
+
+    const note = document.createElement("p");
+    note.className = "planner-note";
+    note.textContent =
+        "Suggested scores are planning estimates, not recorded grades. " +
+        "Adjustments are not saved to your Gradebook.";
+
+    content.appendChild(note);
+
+    // AUTOMATICALLY RECALCULATE OTHER COMPONENTS
+
+    function updatePlanner(changedIndex) {
+
+        const changed = componentElements[changedIndex];
+
+        const fixedScore = Number(changed.slider.value);
+
+        const fixedWeight = Number(changed.component.weight);
+
+        const remainingWeight =
+            totalWeight - fixedWeight;
+
+        const requiredWeightedTotal =
+            Number(target) * totalWeight -
+            fixedScore * fixedWeight;
+
+        let suggestedScore = 0;
+
+        if (remainingWeight > 0) {
+            suggestedScore =
+                requiredWeightedTotal / remainingWeight;
+        }
+
+        const achievable =
+            suggestedScore >= 0 &&
+            suggestedScore <= 100;
+
+        // Apply the suggested score to all other components.
+
+        componentElements.forEach((item, index) => {
+
+            if (index === changedIndex) {
+
+                item.suggestion.textContent =
+                    "Your selected score";
+
+                return;
+            }
+
+            if (remainingWeight <= 0) {
+
+                item.suggestion.textContent =
+                    "No remaining component weight.";
+
+                return;
+            }
+
+            const adjustedScore = Math.min(
+                100,
+                Math.max(0, suggestedScore)
+            );
+
+            item.slider.value = adjustedScore;
+            item.score.textContent =
+                adjustedScore.toFixed(1) + "%";
+
+            item.suggestion.textContent =
+                "Automatically suggested score";
+        });
+
+        // Calculate the resulting projected grade.
+
+        let weightedTotal = 0;
+
+        componentElements.forEach(item => {
+
+            weightedTotal +=
+                Number(item.slider.value) *
+                Number(item.component.weight);
+
+        });
+
+        const projected = weightedTotal / totalWeight;
+
+        projectionValue.textContent =
+            projected.toFixed(2) + "%";
+
+        if (
+            Math.abs(projected - Number(target)) < 0.05
+        ) {
+
+            status.style.color = "#559B91";
+            status.textContent =
+                "Your target is achievable with these scores.";
+
+        } else if (projected < Number(target)) {
+
+            status.style.color = "#C87575";
+            status.textContent =
+                "Your target is not achievable with these component scores. " +
+                "Try increasing your selected score.";
+
+        } else {
+
+            status.style.color = "#559B91";
+            status.textContent =
+                "Your projected grade exceeds your target!";
+        }
+
+        if (!achievable) {
+
+            status.style.color = "#C87575";
+            status.textContent =
+                suggestedScore > 100
+                    ? "Your target requires more than 100% in the remaining components."
+                    : "Your target would require a negative score in the remaining components.";
+
+        }
+    }
+
+    componentElements.forEach((item, index) => {
+
+        item.slider.addEventListener("input", () => {
+            item.score.textContent =
+                Number(item.slider.value).toFixed(1) + "%";
+
+            updatePlanner(index);
+        });
+
+    });
+
+    // Initial projection
+
+    let initialWeightedTotal = 0;
+
+    componentElements.forEach(item => {
+        initialWeightedTotal +=
+            Number(item.slider.value) *
+            Number(item.component.weight);
+    });
+
+    projectionValue.textContent =
+        (initialWeightedTotal / totalWeight).toFixed(2) + "%";
+
+    status.style.color = "#559B91";
+    status.textContent =
+        "Adjust any slider to recalculate the other targets.";
+
+    wrapper.appendChild(toggle);
+    wrapper.appendChild(content);
+
+    card.appendChild(wrapper);
+}
+
         // =====================================
         // DISPLAY SUBJECT GOALS
         // =====================================
@@ -963,12 +1319,18 @@
 
                 }
 
-                card.appendChild(header);
-                card.appendChild(inputRow);
-                card.appendChild(progress);
-                card.appendChild(feedback);
 
-                container.appendChild(card);
+card.appendChild(header);
+card.appendChild(inputRow);
+card.appendChild(progress);
+card.appendChild(feedback);
+
+// ADD SMART TARGET PLANNER
+
+buildSmartPlanner(card, subject, target);
+
+container.appendChild(card);
+
 
             });
 
@@ -999,13 +1361,43 @@
 
                 // LOAD SUBJECTS AND SAVED GOALS
 
-                subjects = await db.getSubjects(currentContext);
+             
+subjects = await db.getSubjects(currentContext);
 
-                const subjectIds = subjects.map(subject => subject.id);
+const subjectIds = subjects.map(subject => subject.id);
 
-                subjectGrades = await db.getSubjectGrades(subjectIds);
+subjectGrades = await db.getSubjectGrades(subjectIds);
 
-                savedGoals = await db.getGoals(currentContext);
+savedGoals = await db.getGoals(currentContext);
+
+// LOAD PLANNER COMPONENTS AND ASSESSMENTS
+
+plannerData = {};
+
+await Promise.all(subjects.map(async subject => {
+
+    const components = await db.getComponents(subject.id);
+
+    const componentData = await Promise.all(
+        components.map(async component => {
+
+            const assessments =
+                await db.getAssessments(component.id);
+
+            return {
+                ...component,
+                currentAverage:
+                    calculatePlannerAverage(assessments || [])
+            };
+        })
+    );
+
+    plannerData[subject.id] = {
+        components: componentData
+    };
+
+}));
+
 
                 // DISPLAY ALL GOALS
 
