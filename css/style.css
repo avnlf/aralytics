@@ -2222,3 +2222,13 @@ body.landing-page header h1,
 body.landing-page header h2 {
     color: #C5A46D !important;
 }
+
+/* LANDING PAGE — ABOUT SECTION */
+body.landing-page .about-section {
+    background-color: #FFF9F5 !important;
+}
+
+body.landing-page .about-section h2,
+body.landing-page .about-section p {
+    color: #51151B !important;
+}
