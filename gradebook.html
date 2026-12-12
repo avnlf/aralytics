@@ -883,6 +883,7 @@ body.inner-page .assessment-component .assessment-component-header p {
 
 
                       
+
 // Points earned
 
 const earnedCell = document.createElement("td");
@@ -892,136 +893,31 @@ const earnedInput = document.createElement("input");
 earnedInput.type = "number";
 earnedInput.min = "0";
 earnedInput.placeholder = "0";
-
 earnedInput.value = getAssessmentEarned(assessment);
 
-earnedInput.onchange = async () => {
-
-    const value = earnedInput.value.trim();
-
-    if (
-        value !== "" &&
-        (!Number.isFinite(Number(value)) || Number(value) < 0)
-    ) {
-        alert("Points earned must be a valid non-negative number.");
-        earnedInput.value = getAssessmentEarned(assessment);
-        return;
-    }
-
-    const possible = getAssessmentPossible(assessment);
-
-    if (
-        value !== "" &&
-        possible !== "" &&
-        Number(value) > Number(possible)
-    ) {
-        alert("Points earned cannot exceed points possible.");
-        earnedInput.value = getAssessmentEarned(assessment);
-        return;
-    }
-
-    // Update the existing assessment in memory first.
-    assessment.points_earned =
-        value === "" ? null : Number(value);
-
-    try {
-
-        const saved = await db.saveAssessments(
-            componentId,
-            assessments[componentId]
-        );
-
-        // Update IDs returned by Supabase without rebuilding
-        // the assessment list or replacing the input.
-        if (saved && saved.length) {
-            assessments[componentId] = saved.sort(
-                (a, b) => a.display_order - b.display_order
-            );
-        }
-
-        await updateComponentAverages();
-
-    } catch (error) {
-
-        console.error("Points Earned save error:", error);
-        showError(error);
-
-    }
+earnedInput.oninput = () => {
+    assessment.points_earned = earnedInput.value;
 };
 
 earnedCell.appendChild(earnedInput);
 
-                        // Points possible
 
-                        const possibleCell = document.createElement("td");
+// Points possible
 
-                        const possibleInput =
-                            document.createElement("input");
+const possibleCell = document.createElement("td");
 
-                        possibleInput.type = "number";
-                        possibleInput.min = "0";
-                        possibleInput.placeholder = "0";
+const possibleInput = document.createElement("input");
 
-                        possibleInput.value =
-                            getAssessmentPossible(assessment);
+possibleInput.type = "number";
+possibleInput.min = "0";
+possibleInput.placeholder = "0";
+possibleInput.value = getAssessmentPossible(assessment);
 
-                        possibleInput.onchange = async () => {
+possibleInput.oninput = () => {
+    assessment.points_possible = possibleInput.value;
+};
 
-                            const value = possibleInput.value;
-
-                            if (
-                                value !== "" &&
-                                (
-                                    !Number.isFinite(Number(value)) ||
-                                    Number(value) <= 0
-                                )
-                            ) {
-
-                                alert(
-                                    "Points possible must be greater than zero."
-                                );
-
-                                possibleInput.value =
-                                    getAssessmentPossible(assessment);
-
-                                return;
-                            }
-
-                            const earned =
-                                getAssessmentEarned(assessment);
-
-                            if (
-                                value !== "" &&
-                                earned !== "" &&
-                                Number(earned) > Number(value)
-                            ) {
-
-                                alert(
-                                    "Points possible cannot be lower than points earned."
-                                );
-
-                                possibleInput.value =
-                                    getAssessmentPossible(assessment);
-
-                                return;
-                            }
-
-                            assessment.points_possible =
-                                value === "" ? null : Number(value);
-
-                            try {
-
-                                await persistAssessments(componentId);
-
-                                await updateComponentAverages();
-
-                            } catch (error) {
-
-                                showError(error);
-                            }
-                        };
-
-                        possibleCell.appendChild(possibleInput);
+possibleCell.appendChild(possibleInput);
 
 
                         // Delete assessment
