@@ -1087,14 +1087,13 @@
 
                 actions.className = "assessment-actions";
 
-              const addButton = document.createElement("button");
+            const addButton = document.createElement("button");
 addButton.className = "add-button";
 addButton.textContent = "+ Add Assessment";
 
-addButton.style.backgroundColor = "#51151B";
-addButton.style.color = "#FFFFFF";
+addButton.style.setProperty("background-color", "#51151B", "important");
+addButton.style.setProperty("color", "#FFFFFF", "important");
 addButton.style.setProperty("-webkit-text-fill-color", "#FFFFFF", "important");
-
                 addButton.onclick = () => {
                     addAssessment(componentId);
                 };
